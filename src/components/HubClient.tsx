@@ -317,12 +317,43 @@ function CauseEffectPreviewGraphic() {
   );
 }
 
+function AutumnHavenPreviewGraphic() {
+  return (
+    <div
+      className="relative flex items-center justify-center w-full h-36 rounded-xl overflow-hidden"
+      style={{
+        background: "linear-gradient(135deg, rgba(217, 107, 39, 0.14), rgba(232, 168, 56, 0.14))",
+        border: "1px solid var(--border-subtle)",
+      }}
+      aria-hidden="true"
+    >
+      <div className="flex items-center gap-3">
+        <div
+          className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm"
+          style={{
+            background: "var(--tile-terracotta-fill)",
+            border: "1.5px solid var(--tile-terracotta-border)",
+            color: "#FDF6EC",
+          }}
+        >
+          <span className="text-xl" role="img" aria-label="Autumn leaf">🍂</span>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <div className="w-20 h-2.5 rounded-full bg-[var(--tile-terracotta-border)]/30" />
+          <div className="w-14 h-2.5 rounded-full bg-[var(--tile-terracotta-border)]/20" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function GamePreview({ id }: { id: string }) {
   if (id === "loom-and-latch") return <LoomPreviewGraphic />;
   if (id === "connect-4") return <Connect4PreviewGraphic />;
   if (id === "draughts") return <DraughtsPreviewGraphic />;
   if (id === "chess") return <ChessPreviewGraphic />;
   if (id === "cause-and-effect") return <CauseEffectPreviewGraphic />;
+  if (id === "autumn-haven") return <AutumnHavenPreviewGraphic />;
   return <ChromaCalmPreviewGraphic />;
 }
 

@@ -84,6 +84,18 @@ export const GAMES: GameMeta[] = [
     restorativeBenefit: "Associative memory with crisp cause-and-effect links and streak reveals.",
     accentColour: "var(--card-cause-border)",
   },
+  {
+    id: "autumn-haven",
+    slug: "https://diorama.rolanbacalla.online/",
+    title: "Autumn Haven",
+    subtitle: "Search cosy hand-crafted dioramas for hidden autumn treasures with optional AI whispers.",
+    duration: "3–5 mins",
+    supportsTwoPlayers: false,
+    status: "live",
+    statusLabel: "Play diorama",
+    restorativeBenefit: "Unwind with gentle visual discovery across warm, tactile miniature worlds.",
+    accentColour: "var(--tile-terracotta-fill)",
+  },
 ];
 
 export function getTodayKey(date: Date = new Date()): string {
