@@ -9,7 +9,6 @@ import {
   Clock,
   Coffee,
   Croissant,
-  Crown,
   Flame,
   Link2,
   Lock,
@@ -18,6 +17,8 @@ import {
   Zap,
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
+import { ClassicChessPieceSvg } from "@/components/chess/ClassicChessPieceSvg";
+import { ClassicDraughtsPieceSvg } from "@/components/draughts/ClassicDraughtsPieceSvg";
 import {
   Accordion,
   Alert,
@@ -162,7 +163,7 @@ function ChromaCalmPreviewGraphic() {
 }
 
 function DraughtsPreviewGraphic() {
-  // 4x4 miniature tactile monochrome checkerboard with Ivory King & Charcoal men
+  // 4x4 miniature high-contrast #FFFFFF / #221D04 board matching live Draughts 1:1
   const layout: Array<0 | 1 | 2 | 3> = [
     0, 2, 0, 2,
     0, 0, 2, 0,
@@ -172,7 +173,7 @@ function DraughtsPreviewGraphic() {
 
   return (
     <div className="w-full h-36 rounded-xl bg-[var(--sys-color-surface-low)] border border-[var(--sys-color-border-subtle)] p-3 flex items-center justify-center">
-      <div className="grid grid-cols-4 grid-rows-4 w-28 h-28 rounded-lg overflow-hidden border border-[var(--sys-color-border-subtle)]">
+      <div className="grid grid-cols-4 grid-rows-4 w-28 h-28 rounded-md overflow-hidden border-2 border-[var(--board-frame-border)]">
         {layout.map((piece, idx) => {
           const r = Math.floor(idx / 4);
           const c = idx % 4;
@@ -187,16 +188,20 @@ function DraughtsPreviewGraphic() {
               }`}
             >
               {(piece === 1 || piece === 3) && (
-                <span className="w-5 h-5 rounded-full bg-[var(--piece-white-bg)] border border-[var(--piece-white-border)] text-[var(--piece-white-fg)] flex items-center justify-center">
-                  {piece === 3 && (
-                    <Crown className="w-2.5 h-2.5" strokeWidth={2.3} aria-hidden="true" />
-                  )}
-                </span>
+                <ClassicDraughtsPieceSvg
+                  player={1}
+                  king={piece === 3}
+                  onDarkSquare={darkSq}
+                  className="w-[82%] h-[82%]"
+                />
               )}
               {piece === 2 && (
-                <span className="w-5 h-5 rounded-full bg-[var(--piece-black-bg)] border border-[var(--piece-black-border)] flex items-center justify-center">
-                  <span className="w-3 h-3 rounded-full border border-dashed border-[var(--piece-black-inner)]" />
-                </span>
+                <ClassicDraughtsPieceSvg
+                  player={2}
+                  king={false}
+                  onDarkSquare={darkSq}
+                  className="w-[82%] h-[82%]"
+                />
               )}
             </div>
           );
@@ -207,17 +212,17 @@ function DraughtsPreviewGraphic() {
 }
 
 function ChessPreviewGraphic() {
-  // 4x4 miniature tactile monochrome checkerboard matching Draughts, with Ivory & Charcoal chess piece tokens
-  const layout: Array<{ player: 1 | 2; glyph: string } | null> = [
-    { player: 2, glyph: "\u265C\uFE0E" }, null, { player: 2, glyph: "\u265A\uFE0E" }, null,
-    null, { player: 2, glyph: "\u265F\uFE0E" }, null, { player: 2, glyph: "\u265E\uFE0E" },
-    { player: 1, glyph: "\u265D\uFE0E" }, null, { player: 1, glyph: "\u265F\uFE0E" }, null,
-    null, { player: 1, glyph: "\u265B\uFE0E" }, null, { player: 1, glyph: "\u265A\uFE0E" },
+  // 4x4 miniature high-contrast #FFFFFF / #221D04 board with 1:1 adaptive silhouette/outline vector pieces
+  const layout: Array<{ player: 1 | 2; type: "r" | "n" | "b" | "q" | "k" | "p" } | null> = [
+    { player: 2, type: "r" }, { player: 2, type: "n" }, { player: 2, type: "b" }, { player: 2, type: "k" },
+    { player: 2, type: "p" }, { player: 2, type: "p" }, { player: 2, type: "p" }, { player: 2, type: "p" },
+    { player: 1, type: "p" }, { player: 1, type: "p" }, { player: 1, type: "p" }, { player: 1, type: "p" },
+    { player: 1, type: "r" }, { player: 1, type: "n" }, { player: 1, type: "b" }, { player: 1, type: "q" },
   ];
 
   return (
     <div className="w-full h-36 rounded-xl bg-[var(--sys-color-surface-low)] border border-[var(--sys-color-border-subtle)] p-3 flex items-center justify-center">
-      <div className="grid grid-cols-4 grid-rows-4 w-28 h-28 rounded-lg overflow-hidden border border-[var(--sys-color-border-subtle)]">
+      <div className="grid grid-cols-4 grid-rows-4 w-28 h-28 rounded-md overflow-hidden border-2 border-[var(--board-frame-border)]">
         {layout.map((piece, idx) => {
           const r = Math.floor(idx / 4);
           const c = idx % 4;
@@ -231,15 +236,13 @@ function ChessPreviewGraphic() {
                   : "bg-[var(--board-square-light)]"
               }`}
             >
-              {piece && piece.player === 1 && (
-                <span className="w-5.5 h-5.5 rounded-full bg-[var(--piece-white-bg)] border border-[var(--piece-white-border)] text-[var(--piece-white-fg)] flex items-center justify-center text-[13px] leading-none">
-                  {piece.glyph}
-                </span>
-              )}
-              {piece && piece.player === 2 && (
-                <span className="w-5.5 h-5.5 rounded-full bg-[var(--piece-black-bg)] border border-[var(--piece-black-border)] text-[var(--piece-black-fg)] flex items-center justify-center text-[13px] leading-none">
-                  {piece.glyph}
-                </span>
+              {piece && (
+                <ClassicChessPieceSvg
+                  type={piece.type}
+                  player={piece.player}
+                  onDarkSquare={darkSq}
+                  className="w-[84%] h-[84%]"
+                />
               )}
             </div>
           );

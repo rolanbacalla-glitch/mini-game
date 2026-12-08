@@ -26,6 +26,7 @@ import {
   Users,
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
+import { ClassicChessPieceSvg } from "@/components/chess/ClassicChessPieceSvg";
 import {
   Button,
   Dialog,
@@ -118,11 +119,12 @@ function CharacterIcon({
 }
 
 /**
- * Tactile Monochrome Chess Piece Token — mirrors the Draughts Ivory & Grooved Charcoal
- * disc language so players immediately feel the exact theme familiarity.
+ * 1:1 Classic High-Contrast Vector Chess Piece — adapts fill/outline polarity
+ * to the #FFFFFF / #221D04 square beneath it while keeping smooth spring lift.
  */
 function ChessToken({
   piece,
+  onDarkSquare = false,
   isSelected,
   isInCheckKing,
   isWinnerPiece,
@@ -131,6 +133,7 @@ function ChessToken({
   reducedMotion = false,
 }: {
   piece: ChessPiece;
+  onDarkSquare?: boolean;
   isSelected?: boolean;
   isInCheckKing?: boolean;
   isWinnerPiece?: boolean;
@@ -138,17 +141,27 @@ function ChessToken({
   size?: "board" | "badge";
   reducedMotion?: boolean;
 }) {
-  const isP1 = piece.player === 1;
   const animateWin = Boolean(isWinnerPiece && size === "board" && !reducedMotion);
   const cascadeDelay = 0.14 + (winOrder ?? 0) * 0.055;
 
-  const sizeClass = size === "badge" ? "w-9 h-9" : "w-[84%] h-[84%]";
-  const glyphSizeClass =
-    size === "badge"
-      ? "text-[20px]"
-      : piece.type === "p"
-        ? "text-[20px] sm:text-[26px]"
-        : "text-[23px] sm:text-[30px]";
+  if (size === "badge") {
+    return (
+      <span
+        className={`relative w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
+          piece.player === 1
+            ? "bg-[#ffffff] border-[#221d04]/30"
+            : "bg-[#221d04] border-[#221d04] dark:border-white/25"
+        }`}
+      >
+        <ClassicChessPieceSvg
+          type={piece.type}
+          player={piece.player}
+          onDarkSquare={piece.player === 2}
+          className="w-7 h-7"
+        />
+      </span>
+    );
+  }
 
   return (
     <motion.div
@@ -169,74 +182,43 @@ function ChessToken({
             ? { scale: 1.08, y: -3 }
             : { scale: 1, y: 0 }
       }
-      className={`relative rounded-full flex items-center justify-center select-none pointer-events-none ${sizeClass} ${
-        isP1
-          ? "bg-[var(--piece-white-bg)] text-[var(--piece-white-fg)] border-2 border-[var(--piece-white-border)] shadow-[inset_0_2px_0_rgba(255,255,255,0.85),0_3px_6px_rgba(0,0,0,0.22)]"
-          : "bg-[var(--piece-black-bg)] text-[var(--piece-black-fg)] border-2 border-[var(--piece-black-border)] shadow-[inset_0_2px_4px_rgba(0,0,0,0.38),0_3px_6px_rgba(0,0,0,0.28)]"
-      } ${
-        isSelected
-          ? "ring-2 ring-offset-2 ring-[var(--sys-color-border-focus)] ring-offset-[var(--board-square-dark)] shadow-[0_10px_20px_-6px_rgba(0,0,0,0.34)]"
-          : ""
-      }`}
+      className="relative w-full h-full flex items-center justify-center select-none pointer-events-none"
     >
       {/* Celebratory ripple halo on winning pieces */}
       {animateWin && (
         <motion.span
           aria-hidden="true"
-          initial={{ scale: 0.85, opacity: 0 }}
-          animate={{ scale: [0.85, 1.42], opacity: [0.7, 0] }}
+          initial={{ scale: 0.78, opacity: 0 }}
+          animate={{ scale: [0.78, 1.28], opacity: [0.75, 0] }}
           transition={{
             duration: 0.6,
             delay: cascadeDelay,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[var(--sys-color-text-primary)]"
+          className="pointer-events-none absolute inset-[8%] rounded-full border-2 border-[#c89f24]"
         />
       )}
 
-      {/* Subtle tactile double-ring warning collar when King is in check */}
-      {isInCheckKing && size === "board" && (
+      {/* High-visibility crimson warning halo when King is in check */}
+      {isInCheckKing && (
         <motion.span
           aria-hidden="true"
           animate={
             reducedMotion
-              ? { opacity: 0.9 }
-              : { scale: [1, 1.1, 1], opacity: [0.65, 1, 0.65] }
+              ? { opacity: 0.95 }
+              : { scale: [0.96, 1.05, 0.96], opacity: [0.7, 1, 0.7] }
           }
-          transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -inset-[5px] rounded-full border-2 border-dashed border-[var(--sys-color-text-primary)]"
+          transition={{ duration: 1.35, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute inset-[4%] rounded-md border-[2.5px] border-[#dc2626] bg-[#dc2626]/15"
         />
       )}
 
-      {/* White piece smooth concentric wood-turn bevel */}
-      {isP1 && (
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute rounded-full border border-[var(--piece-white-inner)] ${
-            size === "badge" ? "inset-[3px]" : "inset-[3px] sm:inset-[4px]"
-          }`}
-        />
-      )}
-
-      {/* Black piece grooved dashed collar (non-colour tactile texture) */}
-      {!isP1 && (
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute rounded-full border-dashed border-[var(--piece-black-inner)] ${
-            size === "badge"
-              ? "inset-[3px] border"
-              : "inset-[3px] sm:inset-[4px] border-[1.5px]"
-          }`}
-        />
-      )}
-
-      {/* Crisp Monochrome Staunton Chess Piece Glyph */}
-      <span
-        aria-hidden="true"
-        className={`relative z-10 leading-none font-normal translate-y-[0.5px] ${glyphSizeClass}`}
-      >
-        {PIECE_GLYPHS[piece.type]}
-      </span>
+      <ClassicChessPieceSvg
+        type={piece.type}
+        player={piece.player}
+        onDarkSquare={onDarkSquare}
+        className="relative z-10 w-[84%] h-[84%] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]"
+      />
     </motion.div>
   );
 }
@@ -947,9 +929,9 @@ export function ChessGame() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-4 h-4 rounded-full bg-[var(--piece-white-bg)] text-[var(--piece-white-fg)] border border-[var(--piece-white-border)] flex items-center justify-center text-[10px] leading-none"
+                      className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
                     >
-                      {PIECE_GLYPHS.k}
+                      <ClassicChessPieceSvg type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
                     <span>Move first · White</span>
                   </button>
@@ -965,9 +947,9 @@ export function ChessGame() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-4 h-4 rounded-full bg-[var(--piece-black-bg)] text-[var(--piece-black-fg)] border border-[var(--piece-black-border)] flex items-center justify-center text-[10px] leading-none"
+                      className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
                     >
-                      {PIECE_GLYPHS.k}
+                      <ClassicChessPieceSvg type="k" player={2} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
                     <span>Move second · Black</span>
                   </button>
@@ -990,9 +972,9 @@ export function ChessGame() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-4 h-4 rounded-full bg-[var(--piece-white-bg)] text-[var(--piece-white-fg)] border border-[var(--piece-white-border)] flex items-center justify-center text-[10px] leading-none"
+                      className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
                     >
-                      {PIECE_GLYPHS.k}
+                      <ClassicChessPieceSvg type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
                     <span>Player 1 · White</span>
                   </button>
@@ -1008,9 +990,9 @@ export function ChessGame() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-4 h-4 rounded-full bg-[var(--piece-white-bg)] text-[var(--piece-white-fg)] border border-[var(--piece-white-border)] flex items-center justify-center text-[10px] leading-none"
+                      className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
                     >
-                      {PIECE_GLYPHS.k}
+                      <ClassicChessPieceSvg type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
                     <span>Player 2 · White</span>
                   </button>
@@ -1066,8 +1048,19 @@ export function ChessGame() {
                           aria-label={`Promote to ${PIECE_NAMES[promoType]}`}
                           className="min-w-[44px] min-h-[44px] px-2.5 py-1.5 rounded-xl border border-[var(--sys-color-border-subtle)] bg-[var(--sys-color-surface-low)] hover:border-[var(--sys-color-text-primary)] transition-colors cursor-pointer flex items-center gap-1.5"
                         >
-                          <span className="text-xl leading-none text-[var(--sys-color-text-primary)]">
-                            {PIECE_GLYPHS[promoType]}
+                          <span
+                            className={`w-7 h-7 rounded-md flex items-center justify-center border ${
+                              currentPlayer === 1
+                                ? "bg-[#ffffff] border-[#221d04]/25"
+                                : "bg-[#221d04] border-[#221d04]"
+                            }`}
+                          >
+                            <ClassicChessPieceSvg
+                              type={promoType}
+                              player={currentPlayer}
+                              onDarkSquare={currentPlayer === 2}
+                              className="w-6 h-6"
+                            />
                           </span>
                           <span className="hidden sm:inline text-xs font-medium text-[var(--sys-color-text-primary)]">
                             {PIECE_NAMES[promoType]}
@@ -1084,11 +1077,11 @@ export function ChessGame() {
               className="w-full max-w-[540px] game-touch-surface"
               onContextMenu={(e) => e.preventDefault()}
             >
-              {/* Architectural Matte Board Frame — Exact Draughts Board Theme */}
-              <div className="rounded-[20px] sm:rounded-[24px] bg-[var(--sys-color-surface-container)] border border-[var(--sys-color-border-subtle)] p-2 sm:p-3.5 shadow-[0_14px_34px_-18px_rgba(0,0,0,0.22)]">
-                <div className="relative aspect-square w-full rounded-[12px] sm:rounded-[14px] border border-[var(--sys-color-border-subtle)]">
+              {/* Classic High-Contrast 1:1 Monochrome Board Frame (Shared with Draughts) */}
+              <div className="rounded-[10px] sm:rounded-[12px] bg-[var(--board-frame-border)] p-[3px] shadow-[0_16px_38px_-18px_rgba(0,0,0,0.32)]">
+                <div className="relative aspect-square w-full rounded-[7px] sm:rounded-[9px]">
                   {/* Layer 1: Interactive 8×8 Checkerboard Grid */}
-                  <div className="grid grid-cols-8 grid-rows-8 w-full h-full overflow-hidden rounded-[12px] sm:rounded-[14px]">
+                  <div className="grid grid-cols-8 grid-rows-8 w-full h-full overflow-hidden rounded-[7px] sm:rounded-[9px]">
                     {Array.from({ length: BOARD_SIZE }).map(
                       (_, displayRowIdx) => {
                         const row = isBoardFlipped
@@ -1102,6 +1095,11 @@ export function ChessGame() {
                             const darkSq = isDarkSquare(row, col);
                             const cell = chessState.board[row][col];
                             const sqKey = `${row},${col}`;
+
+                            const isSelectedSq =
+                              selectedSquare !== null &&
+                              selectedSquare.row === row &&
+                              selectedSquare.col === col;
 
                             const targetMoves = validTargets.get(sqKey);
                             const isTarget = Boolean(
@@ -1146,19 +1144,29 @@ export function ChessGame() {
                                       ? ", legal move destination"
                                       : ""
                                 }`}
-                                className={`relative aspect-square flex items-center justify-center transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--sys-color-border-focus)] ${
-                                  isLastSquare
-                                    ? "bg-[var(--sys-color-bg-action-primary-subtle)]"
-                                    : darkSq
-                                      ? "bg-[var(--board-square-dark)]"
+                                className={`relative aspect-square flex items-center justify-center transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#c89f24] ${
+                                  darkSq
+                                    ? isLastSquare
+                                      ? "bg-[var(--board-square-last-dark)]"
+                                      : "bg-[var(--board-square-dark)]"
+                                    : isLastSquare
+                                      ? "bg-[var(--board-square-last-light)]"
                                       : "bg-[var(--board-square-light)]"
+                                } ${
+                                  isSelectedSq
+                                    ? "ring-[3px] ring-inset ring-[#c89f24]"
+                                    : ""
                                 } ${canClick ? "cursor-pointer" : "cursor-default"}`}
                               >
                                 {/* Subtle edge rank/file labels on desktop */}
                                 {displayColIdx === 0 && (
                                   <span
                                     aria-hidden="true"
-                                    className="hidden sm:block pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] leading-none text-[var(--sys-color-text-muted)]/70"
+                                    className={`hidden sm:block pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] font-medium leading-none ${
+                                      darkSq
+                                        ? "text-white/55"
+                                        : "text-[#221d04]/55"
+                                    }`}
                                   >
                                     {BOARD_SIZE - row}
                                   </span>
@@ -1166,7 +1174,11 @@ export function ChessGame() {
                                 {displayRowIdx === BOARD_SIZE - 1 && (
                                   <span
                                     aria-hidden="true"
-                                    className="hidden sm:block pointer-events-none absolute bottom-0.5 right-1 font-mono text-[9px] leading-none text-[var(--sys-color-text-muted)]/70"
+                                    className={`hidden sm:block pointer-events-none absolute bottom-0.5 right-1 font-mono text-[9px] font-medium leading-none ${
+                                      darkSq
+                                        ? "text-white/55"
+                                        : "text-[#221d04]/55"
+                                    }`}
                                   >
                                     {FILE_LABELS[col]}
                                   </span>
@@ -1178,19 +1190,21 @@ export function ChessGame() {
                                     initial={
                                       prefersReducedMotion
                                         ? false
-                                        : { scale: 0.6, opacity: 0 }
+                                        : { scale: 0.55, opacity: 0 }
                                     }
                                     animate={{ scale: 1, opacity: 1 }}
                                     transition={{ duration: 0.14 }}
                                     aria-hidden="true"
                                     className={`pointer-events-none rounded-full flex items-center justify-center ${
                                       isCaptureTarget
-                                        ? "w-[58%] h-[58%] border-2 border-[var(--sys-color-text-primary)] bg-[var(--sys-color-surface-lowest)]/75"
-                                        : "w-[34%] h-[34%] border-2 border-dashed border-[var(--sys-color-text-primary)]/70 bg-[var(--sys-color-surface-lowest)]/60"
+                                        ? "w-[58%] h-[58%] border-[2.5px] border-[#c89f24] bg-[#c89f24]/15"
+                                        : darkSq
+                                          ? "w-[28%] h-[28%] bg-white/45"
+                                          : "w-[28%] h-[28%] bg-[#221d04]/30"
                                     }`}
                                   >
                                     {isCaptureTarget && (
-                                      <span className="w-[38%] h-[38%] rounded-full bg-[var(--sys-color-text-primary)]" />
+                                      <span className="w-[34%] h-[34%] rounded-full bg-[#c89f24]" />
                                     )}
                                   </motion.span>
                                 )}
@@ -1219,6 +1233,7 @@ export function ChessGame() {
                             ? BOARD_SIZE - 1 - col
                             : col;
                           const sqKey = `${row},${col}`;
+                          const darkSq = isDarkSquare(row, col);
 
                           const isSelected =
                             selectedSquare !== null &&
@@ -1305,11 +1320,12 @@ export function ChessGame() {
                                   }
                                   animate={{ scale: 1, opacity: 1 }}
                                   transition={{ duration: 0.14 }}
-                                  className="pointer-events-none absolute inset-[3px] rounded-full border-2 border-[var(--sys-color-text-primary)] z-20"
+                                  className="pointer-events-none absolute inset-[4%] rounded-md border-[2.5px] border-[#c89f24] z-20"
                                 />
                               )}
                               <ChessToken
                                 piece={cell}
+                                onDarkSquare={darkSq}
                                 isSelected={isSelected}
                                 isInCheckKing={isKingCheckedHere}
                                 isWinnerPiece={isWinnerPiece}
