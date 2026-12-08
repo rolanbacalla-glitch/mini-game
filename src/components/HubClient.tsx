@@ -457,8 +457,8 @@ export function HubClient() {
             Step away for three restorative minutes.
           </h1>
           <p className="mt-3 text-base sm:text-lg text-[var(--sys-color-text-secondary)] max-w-2xl leading-relaxed">
-            Small, tactile browser rituals designed to clear mental noise between
-            tasks — zero accounts, no punishing timers, and a clean stopping point.
+            Simple, calming games to clear your head between tasks — no sign-ups,
+            no stressful timers, and an easy place to stop.
           </p>
 
           <div className="mt-6 max-w-md">
