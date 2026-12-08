@@ -187,50 +187,61 @@ export function ClassicChessPieceSvg({
 
       {type === "k" && (
         <g strokeLinejoin="round" strokeLinecap="round">
-          {/* Upright Top Cross */}
+          {/* Unified Upright Top Cross + 3-Lobed Royal Crown (single continuous outline when outlined) */}
           <path
-            d="M 47 11 H 53 V 18 H 60 V 24 H 53 V 31 H 47 V 24 H 40 V 18 H 47 Z"
-            fill={isOutlined ? fill : fill}
-            stroke={outerStroke}
-            strokeWidth={isOutlined ? 2.6 : 0}
-          />
-          {/* Broad Bulbous Royal Crown */}
-          <path
-            d="M 50 31 C 55 29 63 29 70 33 C 81 39 85 50 81 60 C 78 67 72 71 67 73 H 33 C 28 71 22 67 19 60 C 15 50 19 39 30 33 C 37 29 45 29 50 31 Z"
+            d="M 46.5 11 H 53.5 V 18 H 61.5 V 24.5 H 53.5 V 32 C 56 32.5 58 34.5 59.5 37 C 64 31.5 71 31 77.5 35 C 83.5 39 86 47.5 83.5 56 C 81.5 62.5 76.5 67 72 69.5 H 28 C 23.5 67 18.5 62.5 16.5 56 C 14 47.5 16.5 39 22.5 35 C 29 31 36 31.5 40.5 37 C 42 34.5 44 32.5 46.5 32 V 24.5 H 38.5 V 18 H 46.5 Z"
             fill={fill}
             stroke={outerStroke}
             strokeWidth={sw}
           />
-          {/* Jewelled Waist Band */}
+          {/* Inner 3-lobed crown contour arcs & cross-neck detail when outlined */}
+          {isOutlined && (
+            <>
+              <path
+                d="M 40.5 37 C 42.5 46 43.5 57 43.5 69.5"
+                fill="none"
+                stroke={accent}
+                strokeWidth="2.5"
+              />
+              <path
+                d="M 59.5 37 C 57.5 46 56.5 57 56.5 69.5"
+                fill="none"
+                stroke={accent}
+                strokeWidth="2.5"
+              />
+            </>
+          )}
+          {/* Royal Jewelled Waist Band (generous walls so borders stay intact at all sizes) */}
           <rect
-            x="27"
-            y="73"
-            width="46"
-            height="8"
-            rx="1.8"
+            x="25"
+            y="69.5"
+            width="50"
+            height="11.5"
+            rx="2"
             fill={fill}
             stroke={outerStroke}
             strokeWidth={sw}
           />
           {/* Pedestal Base */}
           <rect
-            x="23"
+            x="21"
             y="81"
-            width="54"
+            width="58"
             height="8.5"
             rx="2.2"
             fill={fill}
             stroke={outerStroke}
             strokeWidth={sw}
           />
-          {/* Crown Band Jewel Accents */}
-          <circle cx="38" cy="77" r="2.1" fill={accent} />
-          <circle cx="50" cy="77" r="2.1" fill={accent} />
-          <circle cx="62" cy="77" r="2.1" fill={accent} />
+          {/* 3 Crisp Rectangular Jewel Cutouts inside Waist Band (1:1 with reference) */}
+          <rect x="33.5" y="73.2" width="6.5" height="4.2" rx="1.2" fill={accent} />
+          <rect x="46.75" y="73.2" width="6.5" height="4.2" rx="1.2" fill={accent} />
+          <rect x="60" y="73.2" width="6.5" height="4.2" rx="1.2" fill={accent} />
+          {/* Crisp Hairline Separation Seams when Solid (preserves solid band framing) */}
           {!isOutlined && (
             <>
-              <line x1="27" y1="73" x2="73" y2="73" stroke={accent} strokeWidth="3.2" />
-              <line x1="24" y1="81" x2="76" y2="81" stroke={accent} strokeWidth="3.2" />
+              <line x1="28" y1="69.5" x2="72" y2="69.5" stroke={accent} strokeWidth="2.2" />
+              <line x1="25" y1="81" x2="75" y2="81" stroke={accent} strokeWidth="2.2" />
             </>
           )}
         </g>
@@ -240,7 +251,7 @@ export function ClassicChessPieceSvg({
         <g strokeLinejoin="round" strokeLinecap="round">
           {/* Unified 5-Point Open Fanning Coronet */}
           <path
-            d="M 26 72 L 16 40 L 31 53 L 34 29 L 44 50 L 50 24 L 56 50 L 66 29 L 69 53 L 84 40 L 74 72 Z"
+            d="M 26 70.5 L 16 40 L 31 53 L 34 29 L 44 50 L 50 24 L 56 50 L 66 29 L 69 53 L 84 40 L 74 70.5 Z"
             fill={fill}
             stroke={outerStroke}
             strokeWidth={sw}
@@ -254,10 +265,10 @@ export function ClassicChessPieceSvg({
           {/* Jewelled Waist Band */}
           <rect
             x="25"
-            y="72"
+            y="70.5"
             width="50"
-            height="8.5"
-            rx="1.8"
+            height="10.5"
+            rx="2"
             fill={fill}
             stroke={outerStroke}
             strokeWidth={sw}
@@ -265,7 +276,7 @@ export function ClassicChessPieceSvg({
           {/* Flat Pedestal Base */}
           <rect
             x="21"
-            y="80.5"
+            y="81"
             width="58"
             height="8.5"
             rx="2.2"
@@ -274,13 +285,13 @@ export function ClassicChessPieceSvg({
             strokeWidth={sw}
           />
           {/* Decorative Jewels inside Waist Band */}
-          <circle cx="37" cy="76.2" r="2.2" fill={accent} />
-          <circle cx="50" cy="76.2" r="2.2" fill={accent} />
-          <circle cx="63" cy="76.2" r="2.2" fill={accent} />
+          <rect x="33.5" y="73.8" width="6.2" height="3.9" rx="1.2" fill={accent} />
+          <rect x="46.9" y="73.8" width="6.2" height="3.9" rx="1.2" fill={accent} />
+          <rect x="60.3" y="73.8" width="6.2" height="3.9" rx="1.2" fill={accent} />
           {!isOutlined && (
             <>
-              <line x1="25" y1="72" x2="75" y2="72" stroke={accent} strokeWidth="3.2" />
-              <line x1="22" y1="80.5" x2="78" y2="80.5" stroke={accent} strokeWidth="3.2" />
+              <line x1="26" y1="70.5" x2="74" y2="70.5" stroke={accent} strokeWidth="2.2" />
+              <line x1="25" y1="81" x2="75" y2="81" stroke={accent} strokeWidth="2.2" />
             </>
           )}
         </g>
