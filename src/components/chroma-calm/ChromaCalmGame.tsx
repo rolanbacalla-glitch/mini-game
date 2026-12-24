@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -82,6 +82,14 @@ export function ChromaCalmGame() {
   const [copied, setCopied] = useState<boolean>(false);
   const [stats, setStats] = useState<ChromaStats | null>(null);
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const hintTimerRef = useRef<number | null>(null);
+
+  const clearHintTimer = useCallback(() => {
+    if (hintTimerRef.current !== null) {
+      window.clearTimeout(hintTimerRef.current);
+      hintTimerRef.current = null;
+    }
+  }, []);
 
   const pushToast = useCallback(
     (title: string, description?: string, tone: ToastItem["tone"] = "info") => {
@@ -106,6 +114,7 @@ export function ChromaCalmGame() {
   }, []);
 
   useEffect(() => {
+    clearHintTimer();
     setBoard(puzzle.initialBoard);
     setSelectedIdx(null);
     setSwappingIds([]);
@@ -114,7 +123,11 @@ export function ChromaCalmGame() {
     setElapsedSeconds(0);
     setSolved(false);
     setCopied(false);
-  }, [puzzle]);
+  }, [clearHintTimer, puzzle]);
+
+  useEffect(() => {
+    return () => clearHintTimer();
+  }, [clearHintTimer]);
 
   useEffect(() => {
     setStats(loadChromaStats());
@@ -237,13 +250,16 @@ export function ChromaCalmGame() {
       "info"
     );
 
-    window.setTimeout(() => {
+    clearHintTimer();
+    hintTimerRef.current = window.setTimeout(() => {
+      hintTimerRef.current = null;
       setHintPair(null);
     }, 2600);
   };
 
   const handleReset = () => {
     if (swaps === 0) return;
+    clearHintTimer();
     soundEngine.playClear();
     setBoard(puzzle.initialBoard);
     setSelectedIdx(null);

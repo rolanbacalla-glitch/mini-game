@@ -277,7 +277,8 @@ function scoreWindow(
   d: CellValue,
   emptyRow: number,
   bot: Player,
-  opp: Player
+  opp: Player,
+  botIsFirstMover: boolean
 ): number {
   let botCount = 0;
   let oppCount = 0;
@@ -296,19 +297,20 @@ function scoreWindow(
   if (botCount === 4) return 50_000;
   if (oppCount === 4) return -50_000;
 
-  // Classic Connect 4 parity bonus: Player 2 benefits from even 0-indexed rows (rows 0, 2, 4 from top)
+  // Classic Connect 4 parity bonus:
+  // First mover benefits from odd 0-indexed rows from top (5, 3, 1);
+  // second mover benefits from even 0-indexed rows from top (4, 2, 0).
+  const botTargetParity = botIsFirstMover ? 1 : 0;
+  const oppTargetParity = botIsFirstMover ? 0 : 1;
+
   const parityBonus =
-    emptyRow >= 0 && ((bot === 2 && emptyRow % 2 === 0) || (bot === 1 && emptyRow % 2 === 1))
-      ? 10
-      : 0;
+    emptyRow >= 0 && emptyRow % 2 === botTargetParity ? 10 : 0;
 
   if (botCount === 3) return 42 + parityBonus;
   if (botCount === 2) return 7;
 
   const oppParityPenalty =
-    emptyRow >= 0 && ((opp === 2 && emptyRow % 2 === 0) || (opp === 1 && emptyRow % 2 === 1))
-      ? 12
-      : 0;
+    emptyRow >= 0 && emptyRow % 2 === oppTargetParity ? 12 : 0;
 
   if (oppCount === 3) return -(52 + oppParityPenalty);
   if (oppCount === 2) return -8;
@@ -316,7 +318,11 @@ function scoreWindow(
   return 0;
 }
 
-function evaluateBoard(board: Board, bot: Player): number {
+function evaluateBoard(
+  board: Board,
+  bot: Player,
+  botIsFirstMover: boolean
+): number {
   const opp: Player = bot === 1 ? 2 : 1;
   let score = 0;
 
@@ -358,7 +364,7 @@ function evaluateBoard(board: Board, bot: Player): number {
       const c3 = board[r][c + 2];
       const d = board[r][c + 3];
       const emptyRow = a === 0 || b === 0 || c3 === 0 || d === 0 ? r : -1;
-      score += scoreWindow(a, b, c3, d, emptyRow, bot, opp);
+      score += scoreWindow(a, b, c3, d, emptyRow, bot, opp, botIsFirstMover);
     }
   }
 
@@ -369,7 +375,7 @@ function evaluateBoard(board: Board, bot: Player): number {
       const b = board[r + 1][c];
       const c3 = board[r + 2][c];
       const d = board[r + 3][c];
-      score += scoreWindow(a, b, c3, d, -1, bot, opp);
+      score += scoreWindow(a, b, c3, d, -1, bot, opp, botIsFirstMover);
     }
   }
 
@@ -382,7 +388,7 @@ function evaluateBoard(board: Board, bot: Player): number {
       const d = board[r + 3][c + 3];
       const emptyRow =
         a === 0 ? r : b === 0 ? r + 1 : c3 === 0 ? r + 2 : d === 0 ? r + 3 : -1;
-      score += scoreWindow(a, b, c3, d, emptyRow, bot, opp);
+      score += scoreWindow(a, b, c3, d, emptyRow, bot, opp, botIsFirstMover);
     }
   }
 
@@ -395,7 +401,7 @@ function evaluateBoard(board: Board, bot: Player): number {
       const d = board[r + 3][c - 3];
       const emptyRow =
         a === 0 ? r : b === 0 ? r + 1 : c3 === 0 ? r + 2 : d === 0 ? r + 3 : -1;
-      score += scoreWindow(a, b, c3, d, emptyRow, bot, opp);
+      score += scoreWindow(a, b, c3, d, emptyRow, bot, opp, botIsFirstMover);
     }
   }
 
@@ -418,6 +424,7 @@ function minimax(
   beta: number,
   maximizing: boolean,
   bot: Player,
+  botIsFirstMover: boolean,
   tt: Map<string, TTEntry>,
   deadline: number,
   nodeCounter: { count: number }
@@ -440,7 +447,7 @@ function minimax(
   if (!hasMove) return 0;
 
   if (depth === 0) {
-    return evaluateBoard(board, bot);
+    return evaluateBoard(board, bot, botIsFirstMover);
   }
 
   const ttKey = encodeBoard(board, maximizing);
@@ -493,6 +500,7 @@ function minimax(
         beta,
         false,
         bot,
+        botIsFirstMover,
         tt,
         deadline,
         nodeCounter
@@ -518,6 +526,7 @@ function minimax(
         beta,
         true,
         bot,
+        botIsFirstMover,
         tt,
         deadline,
         nodeCounter
@@ -613,6 +622,8 @@ export function chooseBotColumn(
   let bestOverallCol = validCols[0];
   let orderedRootCols = [...validCols];
 
+  const botIsFirstMover = totalPieces % 2 === 0;
+
   // Iterative deepening: completes depth 3..maxDepth cleanly within timeBudgetMs
   const startDepth = difficulty === "gentle" ? 2 : 3;
   for (let depth = startDepth; depth <= maxDepth; depth++) {
@@ -631,6 +642,7 @@ export function chooseBotColumn(
         Infinity,
         false,
         bot,
+        botIsFirstMover,
         tt,
         deadline,
         nodeCounter

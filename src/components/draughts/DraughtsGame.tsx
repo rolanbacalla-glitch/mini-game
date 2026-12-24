@@ -840,9 +840,9 @@ export function DraughtsGame() {
                 </DialogDescription>
                 <ul className="mt-4 space-y-2.5 text-sm text-[var(--sys-color-text-secondary)] list-disc pl-5">
                   <li>
-                    <strong>Diagonal movement:</strong> Smooth ivory discs move
-                    diagonally forward on the shaded squares; grooved charcoal
-                    discs move down from the top.
+                    <strong>Diagonal movement:</strong> White discs move
+                    diagonally forward on the dark squares; black discs move
+                    down from the top.
                   </li>
                   <li>
                     <strong>Forced captures:</strong> If a jump is available, you
@@ -851,7 +851,7 @@ export function DraughtsGame() {
                   </li>
                   <li>
                     <strong>Crowned Kings:</strong> Reaching the far back row
-                    crowns a piece with a Crown icon, allowing diagonal moves
+                    crowns a disc with a king emblem, allowing diagonal moves
                     and captures both forward and backward.
                   </li>
                   <li>

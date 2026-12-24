@@ -15,7 +15,6 @@ import {
 
 interface TopBarProps {
   backHref?: string;
-  backLabel?: string;
   title?: string;
 }
 

@@ -290,6 +290,7 @@ export function Connect4Game() {
   const pair = useMemo(() => getEmblemPairById(emblemPairId), [emblemPairId]);
 
   const [board, setBoard] = useState<Board>(() => createEmptyBoard());
+  const [botStarterPlayer, setBotStarterPlayer] = useState<Player>(1);
   const [startingPlayer, setStartingPlayer] = useState<Player>(1);
   const [currentPlayer, setCurrentPlayer] = useState<Player>(1);
   const [history, setHistory] = useState<MoveRecord[]>([]);
@@ -310,6 +311,7 @@ export function Connect4Game() {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   const recordedMatchRef = useRef<number>(0);
+  const prevModeRef = useRef<GameMode>(initialMode);
 
   const activeOpponent: OpponentMode = mode === "2p" ? "local" : "bot";
 
@@ -389,10 +391,12 @@ export function Connect4Game() {
     setStats(loadDailyFourStats());
   }, []);
 
-  // Reset board cleanly when switching between Daily, Free Play, and 2 Players
+  // Reset board cleanly only when switching between Daily, Free Play, and 2 Players
   useEffect(() => {
-    resetBoard(false, 1);
-  }, [mode, resetBoard]);
+    if (prevModeRef.current === mode) return;
+    prevModeRef.current = mode;
+    resetBoard(false, mode === "2p" ? 1 : botStarterPlayer);
+  }, [botStarterPlayer, mode, resetBoard]);
 
   // Gentle elapsed timer (pauses once match ends)
   useEffect(() => {
@@ -538,6 +542,25 @@ export function Connect4Game() {
   const canHumanDrop =
     !isFinished && !botThinking && (activeOpponent === "local" || currentPlayer === 1);
 
+  const canUndo =
+    !botThinking &&
+    (activeOpponent === "bot"
+      ? history.length > (startingPlayer === 2 ? 1 : 0)
+      : history.length > 0);
+
+  const handleSelectBotStarter = (nextStarter: Player) => {
+    if (nextStarter === botStarterPlayer) return;
+    soundEngine.playPickup();
+    setBotStarterPlayer(nextStarter);
+    resetBoard(false, nextStarter);
+  };
+
+  const handleSelectTwoPlayerStarter = (nextStarter: Player) => {
+    if (nextStarter === startingPlayer) return;
+    soundEngine.playPickup();
+    resetBoard(false, nextStarter);
+  };
+
   const handleColumnSelect = useCallback(
     (col: number) => {
       if (!canHumanDrop) return;
@@ -556,7 +579,7 @@ export function Connect4Game() {
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLButtonElement
+        e.target instanceof HTMLSelectElement
       ) {
         return;
       }
@@ -568,6 +591,8 @@ export function Connect4Game() {
         setUsingKeyboard(true);
         setKeyboardCol(col);
         handleColumnSelect(col);
+      } else if (e.target instanceof HTMLButtonElement) {
+        return;
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
         setUsingKeyboard(true);
@@ -588,7 +613,7 @@ export function Connect4Game() {
   }, [canHumanDrop, handleColumnSelect, keyboardCol]);
 
   const handleUndo = () => {
-    if (history.length === 0 || botThinking) return;
+    if (!canUndo) return;
     // In bot mode, pop back to Player 1's turn (undo bot + player move)
     let stepsToUndo = 1;
     if (activeOpponent === "bot") {
@@ -773,6 +798,10 @@ export function Connect4Game() {
                     your board.
                   </li>
                   <li>
+                    <strong>Turn order:</strong> Choose to move first or let the
+                    bot open above the board anytime.
+                  </li>
+                  <li>
                     <strong>Controls:</strong> Tap any column on mobile, click on
                     desktop, or use keys{" "}
                     <kbd className="font-mono px-1.5 py-0.5 rounded bg-[var(--sys-color-surface-low)] border border-[var(--sys-color-border-subtle)] text-xs">
@@ -802,6 +831,119 @@ export function Connect4Game() {
             aria-label="Connect Four game board"
             className="flex flex-col items-center w-full"
           >
+            {/* First-Move Choice Bar (Matches Chess side switcher) */}
+            <div className="w-full max-w-[540px] flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+              <span className="text-xs text-[var(--sys-color-text-secondary)]">
+                {activeOpponent === "bot"
+                  ? "Opening turn"
+                  : "Who opens first"}
+              </span>
+
+              {activeOpponent === "bot" ? (
+                <div
+                  role="group"
+                  aria-label="Choose whether to move first or let Barista Bot move first"
+                  className="inline-flex items-center p-0.5 rounded-xl bg-[var(--sys-color-surface-container)] border border-[var(--sys-color-border-subtle)]"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={botStarterPlayer === 1}
+                    onClick={() => handleSelectBotStarter(1)}
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                      botStarterPlayer === 1
+                        ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                        : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-4 h-4 rounded-full bg-[var(--sys-color-surface-lowest)] border border-[var(--sys-color-text-primary)] text-[var(--sys-color-text-primary)] flex items-center justify-center shrink-0"
+                    >
+                      <EmblemIcon
+                        iconKey={pair.p1.iconKey}
+                        className="w-2.5 h-2.5"
+                        strokeWidth={2.4}
+                      />
+                    </span>
+                    <span>Move first · You</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={botStarterPlayer === 2}
+                    onClick={() => handleSelectBotStarter(2)}
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                      botStarterPlayer === 2
+                        ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                        : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-4 h-4 rounded-full bg-[var(--sys-color-text-primary)] text-[var(--sys-color-surface-lowest)] flex items-center justify-center shrink-0"
+                    >
+                      <EmblemIcon
+                        iconKey={pair.p2.iconKey}
+                        className="w-2.5 h-2.5"
+                        strokeWidth={2.4}
+                      />
+                    </span>
+                    <span>Move second · Bot</span>
+                  </button>
+                </div>
+              ) : (
+                <div
+                  role="group"
+                  aria-label="Choose which player moves first"
+                  className="inline-flex items-center p-0.5 rounded-xl bg-[var(--sys-color-surface-container)] border border-[var(--sys-color-border-subtle)]"
+                >
+                  <button
+                    type="button"
+                    aria-pressed={startingPlayer === 1}
+                    onClick={() => handleSelectTwoPlayerStarter(1)}
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                      startingPlayer === 1
+                        ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                        : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-4 h-4 rounded-full bg-[var(--sys-color-surface-lowest)] border border-[var(--sys-color-text-primary)] text-[var(--sys-color-text-primary)] flex items-center justify-center shrink-0"
+                    >
+                      <EmblemIcon
+                        iconKey={pair.p1.iconKey}
+                        className="w-2.5 h-2.5"
+                        strokeWidth={2.4}
+                      />
+                    </span>
+                    <span>Player 1 first</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={startingPlayer === 2}
+                    onClick={() => handleSelectTwoPlayerStarter(2)}
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                      startingPlayer === 2
+                        ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
+                        : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="w-4 h-4 rounded-full bg-[var(--sys-color-text-primary)] text-[var(--sys-color-surface-lowest)] flex items-center justify-center shrink-0"
+                    >
+                      <EmblemIcon
+                        iconKey={pair.p2.iconKey}
+                        className="w-2.5 h-2.5"
+                        strokeWidth={2.4}
+                      />
+                    </span>
+                    <span>Player 2 first</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
             {/* Quiet Contextual Turn Strip */}
             <div className="w-full max-w-[540px] flex items-center justify-between mb-1 px-1 text-xs text-[var(--sys-color-text-secondary)]">
               <span className="font-medium text-[var(--sys-color-text-primary)]">
@@ -1233,7 +1375,11 @@ export function Connect4Game() {
                       onClick={() =>
                         resetBoard(
                           true,
-                          mode === "2p" ? (startingPlayer === 1 ? 2 : 1) : 1
+                          mode === "2p"
+                            ? startingPlayer === 1
+                              ? 2
+                              : 1
+                            : botStarterPlayer
                         )
                       }
                     >
@@ -1273,9 +1419,9 @@ export function Connect4Game() {
             {/* Player Turn Ledger */}
             <div className="tonal-card p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h1 className="text-sm font-semibold text-[var(--sys-color-text-primary)]">
+                <h2 className="text-sm font-semibold text-[var(--sys-color-text-primary)]">
                   Match ledger
-                </h1>
+                </h2>
                 <span className="text-xs font-mono tabular-nums text-[var(--sys-color-text-muted)]">
                   {history.length} / {ROWS * COLS} discs
                 </span>
@@ -1300,7 +1446,9 @@ export function Connect4Game() {
                         {result.winner === 1
                           ? "Winner · 4 connected"
                           : !isFinished && currentPlayer === 1
-                            ? "Your turn · smooth disc"
+                            ? activeOpponent === "bot"
+                              ? "Your turn · smooth disc"
+                              : "Active turn · smooth disc"
                             : "Smooth ivory disc"}
                       </div>
                     </div>
@@ -1381,7 +1529,7 @@ export function Connect4Game() {
                   variant="secondary"
                   size="sm"
                   onClick={handleUndo}
-                  disabled={history.length === 0 || botThinking}
+                  disabled={!canUndo}
                   className="flex-1"
                 >
                   <Undo2 className="w-4 h-4" />
@@ -1397,7 +1545,9 @@ export function Connect4Game() {
                         ? startingPlayer === 1
                           ? 2
                           : 1
-                        : startingPlayer
+                        : mode === "2p"
+                          ? startingPlayer
+                          : botStarterPlayer
                     )
                   }
                   className="flex-1"

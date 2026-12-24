@@ -395,7 +395,9 @@ export function HubClient() {
     todayKey && causeEffectStats
       ? causeEffectStats.history[todayKey]
       : undefined;
-  const liveGamesCount = GAMES.filter((g) => g.status === "live").length;
+  const liveGamesCount = GAMES.filter(
+    (g) => g.status === "live" && !g.slug.startsWith("http")
+  ).length;
   const completedTodayCount =
     (todayLoom ? 1 : 0) +
     (todayFour ? 1 : 0) +
@@ -452,8 +454,6 @@ export function HubClient() {
                 </span>
               </Badge>
             )}
-
-            <Badge tone="accent">Antigravity v3.0</Badge>
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--sys-color-text-primary)] max-w-2xl leading-tight">
@@ -482,6 +482,7 @@ export function HubClient() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {GAMES.map((game: GameMeta, index: number) => {
               const isLive = game.status === "live";
+              const isExternal = game.slug.startsWith("http");
               const solvedBadgeText =
                 game.id === "loom-and-latch" && todayLoom
                   ? formatDuration(todayLoom.elapsedSeconds)
@@ -530,6 +531,8 @@ export function HubClient() {
                             {solvedBadgeText}
                           </span>
                         </Badge>
+                      ) : isExternal ? (
+                        <Badge tone="neutral">External</Badge>
                       ) : isLive ? (
                         <Badge tone="accent">
                           <Sparkles className="w-3 h-3" />
@@ -550,28 +553,41 @@ export function HubClient() {
 
                   <div className="mt-6 pt-4 border-t border-[var(--sys-color-border-subtle)]">
                     {isLive ? (
-                      <div className="flex items-center gap-2">
-                        <Link href={game.slug} className="flex-1">
+                      isExternal ? (
+                        <a
+                          href={game.slug}
+                          className="block w-full"
+                          rel="noopener noreferrer"
+                        >
                           <Button variant="primary" className="w-full">
-                            <span>
-                              {isSolvedToday ? "Revisit daily" : "Play daily"}
-                            </span>
+                            <span>{game.statusLabel}</span>
                             <ArrowRight className="w-4 h-4" />
                           </Button>
-                        </Link>
-                        {game.supportsTwoPlayers ? (
-                          <Link href={`${game.slug}?mode=2p`}>
-                            <Button variant="secondary">
-                              <Users className="w-4 h-4" aria-hidden="true" />
-                              <span>2 Players</span>
+                        </a>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <Link href={game.slug} className="flex-1">
+                            <Button variant="primary" className="w-full">
+                              <span>
+                                {isSolvedToday ? "Revisit daily" : "Play daily"}
+                              </span>
+                              <ArrowRight className="w-4 h-4" />
                             </Button>
                           </Link>
-                        ) : (
-                          <Link href={`${game.slug}?mode=zen`}>
-                            <Button variant="secondary">Zen</Button>
-                          </Link>
-                        )}
-                      </div>
+                          {game.supportsTwoPlayers ? (
+                            <Link href={`${game.slug}?mode=2p`}>
+                              <Button variant="secondary">
+                                <Users className="w-4 h-4" aria-hidden="true" />
+                                <span>2 Players</span>
+                              </Button>
+                            </Link>
+                          ) : (
+                            <Link href={`${game.slug}?mode=zen`}>
+                              <Button variant="secondary">Zen</Button>
+                            </Link>
+                          )}
+                        </div>
+                      )
                     ) : (
                       <p className="text-xs text-[var(--sys-color-text-muted)] leading-relaxed">
                         {game.restorativeBenefit}

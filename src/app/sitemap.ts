@@ -8,7 +8,6 @@ const ROUTES = [
   "/chess",
   "/chroma-calm",
   "/connect-4",
-  "/daily-pour",
   "/draughts",
   "/loom-and-latch",
 ];

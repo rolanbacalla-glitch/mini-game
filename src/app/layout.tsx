@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 const SITE_URL = "https://games.rolanbacalla.online";
 const SITE_TITLE = "Coffee Break — Restorative 3-Minute Browser Games";
 const SITE_DESCRIPTION =
-  "A calm collection of tactile, 2-to-4-minute daily browser puzzles built with the Antigravity v3.0 Design System.";
+  "Simple, calming games to clear your head between tasks — no sign-ups, no stressful timers, and an easy place to stop.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

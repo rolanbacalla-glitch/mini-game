@@ -872,10 +872,10 @@ export function ChessGame() {
                 </DialogDescription>
                 <ul className="mt-4 space-y-2.5 text-sm text-[var(--sys-color-text-secondary)] list-disc pl-5">
                   <li>
-                    <strong>White always moves first:</strong> Smooth ivory
-                    tokens play as White and grooved charcoal tokens play as
-                    Black. Choose whether to move first as White or second as
-                    Black above the board.
+                    <strong>White always moves first:</strong> White pieces
+                    alternate between outlined and solid styles depending on the
+                    square they occupy. Choose whether to move first as White or
+                    second as Black above the board.
                   </li>
                   <li>
                     <strong>Complete rules:</strong> Includes castling, en passant

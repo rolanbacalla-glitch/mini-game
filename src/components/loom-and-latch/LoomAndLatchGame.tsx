@@ -239,7 +239,17 @@ export function LoomAndLatchGame() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (solved) return;
-      if (e.key === "r" || e.key === "R" || e.key === " ") {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      if (
+        (e.key === "r" || e.key === "R" || e.key === " ") &&
+        !(e.target instanceof HTMLButtonElement && e.key === " ")
+      ) {
         if (selectedPieceId) {
           e.preventDefault();
           handleRotateSelected();
