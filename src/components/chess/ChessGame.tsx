@@ -26,7 +26,7 @@ import {
   Users,
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
-import { ClassicChessPieceSvg } from "@/components/chess/ClassicChessPieceSvg";
+import { StauntonPiece } from "@/components/chess/StauntonPiece";
 import {
   Button,
   Dialog,
@@ -153,11 +153,11 @@ function ChessToken({
             : "bg-[#221d04] border-[#221d04] dark:border-white/25"
         }`}
       >
-        <ClassicChessPieceSvg
+        <StauntonPiece
           type={piece.type}
           player={piece.player}
           onDarkSquare={piece.player === 2}
-          className="w-7 h-7"
+          className="w-8 h-8"
         />
       </span>
     );
@@ -213,11 +213,12 @@ function ChessToken({
         />
       )}
 
-      <ClassicChessPieceSvg
+      <StauntonPiece
         type={piece.type}
         player={piece.player}
         onDarkSquare={onDarkSquare}
-        className="relative z-10 w-[84%] h-[84%] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]"
+        showContactShadow
+        className="relative z-10 w-[96%] h-[96%]"
       />
     </motion.div>
   );
@@ -872,10 +873,11 @@ export function ChessGame() {
                 </DialogDescription>
                 <ul className="mt-4 space-y-2.5 text-sm text-[var(--sys-color-text-secondary)] list-disc pl-5">
                   <li>
-                    <strong>White always moves first:</strong> White pieces
-                    alternate between outlined and solid styles depending on the
-                    square they occupy. Choose whether to move first as White or
-                    second as Black above the board.
+                    <strong>White always moves first:</strong> Classic 3D
+                    Staunton pieces in warm ivory boxwood play as White and deep
+                    espresso-ebony pieces play as Black, each grounded on a green
+                    felt pad. Choose whether to move first as White or second as
+                    Black above the board.
                   </li>
                   <li>
                     <strong>Complete rules:</strong> Includes castling, en passant
@@ -931,7 +933,7 @@ export function ChessGame() {
                       aria-hidden="true"
                       className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
                     >
-                      <ClassicChessPieceSvg type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
+                      <StauntonPiece type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
                     <span>Move first · White</span>
                   </button>
@@ -949,7 +951,7 @@ export function ChessGame() {
                       aria-hidden="true"
                       className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
                     >
-                      <ClassicChessPieceSvg type="k" player={2} onDarkSquare={false} className="w-3.5 h-3.5" />
+                      <StauntonPiece type="k" player={2} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
                     <span>Move second · Black</span>
                   </button>
@@ -974,7 +976,7 @@ export function ChessGame() {
                       aria-hidden="true"
                       className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
                     >
-                      <ClassicChessPieceSvg type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
+                      <StauntonPiece type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
                     <span>Player 1 · White</span>
                   </button>
@@ -992,7 +994,7 @@ export function ChessGame() {
                       aria-hidden="true"
                       className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
                     >
-                      <ClassicChessPieceSvg type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
+                      <StauntonPiece type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
                     <span>Player 2 · White</span>
                   </button>
@@ -1055,7 +1057,7 @@ export function ChessGame() {
                                 : "bg-[#221d04] border-[#221d04]"
                             }`}
                           >
-                            <ClassicChessPieceSvg
+                            <StauntonPiece
                               type={promoType}
                               player={currentPlayer}
                               onDarkSquare={currentPlayer === 2}

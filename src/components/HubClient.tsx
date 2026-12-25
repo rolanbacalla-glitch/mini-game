@@ -17,7 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
-import { ClassicChessPieceSvg } from "@/components/chess/ClassicChessPieceSvg";
+import { StauntonPiece } from "@/components/chess/StauntonPiece";
 import { ClassicDraughtsPieceSvg } from "@/components/draughts/ClassicDraughtsPieceSvg";
 import {
   Accordion,
@@ -237,11 +237,11 @@ function ChessPreviewGraphic() {
               }`}
             >
               {piece && (
-                <ClassicChessPieceSvg
+                <StauntonPiece
                   type={piece.type}
                   player={piece.player}
                   onDarkSquare={darkSq}
-                  className="w-[84%] h-[84%]"
+                  className="w-[96%] h-[96%]"
                 />
               )}
             </div>

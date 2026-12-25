@@ -64,7 +64,7 @@ export const GAMES: GameMeta[] = [
     id: "chess",
     slug: "/chess",
     title: "Chess",
-    subtitle: "Classic chess rendered on the familiar tactile 8×8 board with engraved ivory and grooved charcoal pieces.",
+    subtitle: "Classic chess on the crisp 8×8 board with 3D turned ivory boxwood and espresso-ebony Staunton pieces.",
     duration: "5–10 mins",
     supportsTwoPlayers: true,
     status: "live",
