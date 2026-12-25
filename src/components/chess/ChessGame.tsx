@@ -217,7 +217,6 @@ function ChessToken({
         type={piece.type}
         player={piece.player}
         onDarkSquare={onDarkSquare}
-        showContactShadow
         className="relative z-10 w-[96%] h-[96%]"
       />
     </motion.div>

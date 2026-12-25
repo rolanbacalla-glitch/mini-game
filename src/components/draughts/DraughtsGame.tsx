@@ -175,7 +175,6 @@ function DraughtsDisc({
         player={piece.player}
         king={piece.king}
         onDarkSquare={true}
-        showContactShadow
         className="relative z-10 w-[92%] h-[92%]"
       />
     </motion.div>

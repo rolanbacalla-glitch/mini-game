@@ -227,7 +227,6 @@ function TactileDisc({
         <WoodenConnect4Token
           player={player}
           iconKey={spec.iconKey}
-          showContactShadow={size === "board"}
           className="w-full h-full"
         />
       </motion.span>
