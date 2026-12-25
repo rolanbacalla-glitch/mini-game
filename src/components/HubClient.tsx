@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
 import { StauntonPiece } from "@/components/chess/StauntonPiece";
-import { ClassicDraughtsPieceSvg } from "@/components/draughts/ClassicDraughtsPieceSvg";
+import { WoodenDraughtsPiece } from "@/components/draughts/WoodenDraughtsPiece";
 import {
   Accordion,
   Alert,
@@ -188,19 +188,19 @@ function DraughtsPreviewGraphic() {
               }`}
             >
               {(piece === 1 || piece === 3) && (
-                <ClassicDraughtsPieceSvg
+                <WoodenDraughtsPiece
                   player={1}
                   king={piece === 3}
                   onDarkSquare={darkSq}
-                  className="w-[82%] h-[82%]"
+                  className="w-[92%] h-[92%]"
                 />
               )}
               {piece === 2 && (
-                <ClassicDraughtsPieceSvg
+                <WoodenDraughtsPiece
                   player={2}
                   king={false}
                   onDarkSquare={darkSq}
-                  className="w-[82%] h-[82%]"
+                  className="w-[92%] h-[92%]"
                 />
               )}
             </div>

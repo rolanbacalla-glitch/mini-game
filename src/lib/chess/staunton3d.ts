@@ -114,7 +114,7 @@ function createWoodTextures(variant: "light" | "dark"): {
   return { map, bumpMap, roughnessMap };
 }
 
-function createStauntonMaterialSet(
+export function createStauntonMaterialSet(
   variant: "light" | "dark",
   maxAnisotropy: number
 ) {
@@ -632,7 +632,7 @@ function buildPieceMesh(
   }
 }
 
-function detectSoftwareGl(): boolean {
+export function detectSoftwareGl(): boolean {
   try {
     const testCanvas = document.createElement("canvas");
     const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");

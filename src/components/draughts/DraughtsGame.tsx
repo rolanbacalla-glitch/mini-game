@@ -22,7 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
-import { ClassicDraughtsPieceSvg } from "@/components/draughts/ClassicDraughtsPieceSvg";
+import { WoodenDraughtsPiece } from "@/components/draughts/WoodenDraughtsPiece";
 import {
   Button,
   Dialog,
@@ -117,11 +117,11 @@ function DraughtsDisc({
             : "bg-[#221d04] border-[#221d04] dark:border-white/25"
         }`}
       >
-        <ClassicDraughtsPieceSvg
+        <WoodenDraughtsPiece
           player={piece.player}
           king={piece.king}
           onDarkSquare={piece.player === 2}
-          className="w-7 h-7"
+          className="w-8 h-8"
         />
       </span>
     );
@@ -171,11 +171,12 @@ function DraughtsDisc({
         />
       )}
 
-      <ClassicDraughtsPieceSvg
+      <WoodenDraughtsPiece
         player={piece.player}
         king={piece.king}
         onDarkSquare={true}
-        className="relative z-10 w-[80%] h-[80%]"
+        showContactShadow
+        className="relative z-10 w-[92%] h-[92%]"
       />
     </motion.div>
   );
@@ -840,9 +841,9 @@ export function DraughtsGame() {
                 </DialogDescription>
                 <ul className="mt-4 space-y-2.5 text-sm text-[var(--sys-color-text-secondary)] list-disc pl-5">
                   <li>
-                    <strong>Diagonal movement:</strong> White discs move
-                    diagonally forward on the dark squares; black discs move
-                    down from the top.
+                    <strong>Diagonal movement:</strong> Turned ivory boxwood
+                    discs move diagonally forward on the dark squares; espresso-ebony
+                    discs move down from the top.
                   </li>
                   <li>
                     <strong>Forced captures:</strong> If a jump is available, you
@@ -851,8 +852,9 @@ export function DraughtsGame() {
                   </li>
                   <li>
                     <strong>Crowned Kings:</strong> Reaching the far back row
-                    crowns a disc with a king emblem, allowing diagonal moves
-                    and captures both forward and backward.
+                    stacks a second wooden disc inlaid with a crown emblem,
+                    allowing diagonal moves and captures both forward and
+                    backward.
                   </li>
                   <li>
                     <strong>Winning:</strong> Capture all opposing discs or trap
@@ -1280,7 +1282,7 @@ export function DraughtsGame() {
                     />
                     <div className="min-w-0">
                       <div className="text-sm font-medium text-[var(--sys-color-text-primary)] truncate">
-                        {p2Label} · Charcoal
+                        {p2Label} · Ebony
                       </div>
                       <div className="text-xs text-[var(--sys-color-text-muted)]">
                         {botThinking || animatingBot ? (
@@ -1372,7 +1374,7 @@ export function DraughtsGame() {
                     Pass &amp; Play view
                   </h2>
                   <span className="text-xs text-[var(--sys-color-text-muted)]">
-                    {isBoardFlipped ? "Charcoal bottom" : "Ivory bottom"}
+                    {isBoardFlipped ? "Ebony bottom" : "Ivory bottom"}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
