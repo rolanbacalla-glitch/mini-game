@@ -30,6 +30,7 @@ import {
   Users,
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
+import { WoodenConnect4Token } from "@/components/connect-4/WoodenConnect4Token";
 import {
   Button,
   Dialog,
@@ -107,9 +108,9 @@ function EmblemIcon({
 }
 
 /**
- * Pure non-colour tactile token disc:
- * - Player 1: Smooth raised alabaster/ivory disc with solid outer rim & dark engraved icon.
- * - Player 2: Matte deep charcoal-ink disc with grooved dashed inner collar & knockout icon.
+ * 3D Classic Turned Wood token disc (with automatic flat vector fallback):
+ * - Player 1: Smooth turned ivory boxwood disc with inlaid bronze bezel & emblem.
+ * - Player 2: Grooved espresso-ebony disc with 16 carved brass collar ticks & emblem.
  */
 function TactileDisc({
   player,
@@ -135,17 +136,10 @@ function TactileDisc({
 
   const sizeClasses =
     size === "badge"
-      ? "w-9 h-9"
+      ? "w-10 h-10"
       : size === "preview"
-        ? "w-8 h-8 sm:w-9 sm:h-9"
+        ? "w-9 h-9 sm:w-10 sm:h-10"
         : "w-full h-full";
-
-  const iconClasses =
-    size === "badge"
-      ? "w-4 h-4"
-      : size === "preview"
-        ? "w-4 h-4 sm:w-[18px] sm:h-[18px]"
-        : "w-[54%] h-[54%]";
 
   const cascadeDelay = 0.16 + winOrder * 0.095;
   const animateWin = isWinning && size === "board" && !reducedMotion;
@@ -155,8 +149,8 @@ function TactileDisc({
       animate={
         animateWin
           ? {
-              scale: [1, 1.13, 1.04],
-              rotate: [0, -5, 3, 0],
+              scale: [1, 1.12, 1.04],
+              rotate: [0, -4, 2.5, 0],
               opacity: 1,
             }
           : {
@@ -179,12 +173,8 @@ function TactileDisc({
             }
       }
       className={`relative rounded-full flex items-center justify-center select-none ${sizeClasses} ${
-        isP1
-          ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] border-2 border-[var(--sys-color-text-primary)] shadow-[inset_0_2px_0_var(--sys-specular-top),0_2px_5px_rgba(0,0,0,0.10)]"
-          : "bg-[var(--sys-color-text-primary)] text-[var(--sys-color-surface-lowest)] border-2 border-[var(--sys-color-text-primary)] shadow-[inset_0_2px_4px_rgba(0,0,0,0.22),0_2px_5px_rgba(0,0,0,0.12)]"
-      } ${
         isWinning
-          ? "ring-2 ring-offset-2 ring-[var(--sys-color-text-primary)] ring-offset-[var(--sys-color-surface-container)] z-20"
+          ? "ring-2 ring-offset-2 ring-[#c89f24] ring-offset-[var(--sys-color-surface-container)] z-20"
           : ""
       }`}
     >
@@ -200,7 +190,7 @@ function TactileDisc({
               delay: cascadeDelay + 0.02,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[var(--sys-color-text-primary)]"
+            className="pointer-events-none absolute -inset-1 rounded-full border-2 border-[#c89f24]"
           />
           <motion.span
             aria-hidden="true"
@@ -212,35 +202,15 @@ function TactileDisc({
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="pointer-events-none absolute -inset-[5px] rounded-full border border-dashed border-[var(--sys-color-text-primary)]/70"
+            className="pointer-events-none absolute -inset-[5px] rounded-full border border-dashed border-[#c89f24]/75"
           />
         </>
-      )}
-
-      {/* Player 1 tactile smooth inner bevel ring */}
-      {isP1 && size === "board" && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-[3px] rounded-full border border-[var(--sys-color-text-primary)]/18"
-        />
-      )}
-
-      {/* Player 2 tactile grooved dashed collar — unmistakable without colour */}
-      {!isP1 && (
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute rounded-full border-dashed border-[var(--sys-color-surface-lowest)]/55 ${
-            size === "badge"
-              ? "inset-[3px] border"
-              : "inset-[3px] sm:inset-[4px] border-[1.5px]"
-          }`}
-        />
       )}
 
       <motion.span
         animate={
           animateWin
-            ? { scale: [1, 1.22, 1] }
+            ? { scale: [1, 1.08, 1] }
             : { scale: 1 }
         }
         transition={
@@ -254,10 +224,11 @@ function TactileDisc({
         }
         className="relative z-10 flex items-center justify-center w-full h-full"
       >
-        <EmblemIcon
+        <WoodenConnect4Token
+          player={player}
           iconKey={spec.iconKey}
-          className={iconClasses}
-          strokeWidth={size === "badge" ? 2.2 : 2.35}
+          showContactShadow={size === "board"}
+          className="w-full h-full"
         />
       </motion.span>
 
@@ -265,10 +236,10 @@ function TactileDisc({
       {isLatest && !isWinning && size === "board" && (
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border-2 ${
+          className={`pointer-events-none absolute -top-0.5 -right-0.5 z-20 w-2.5 h-2.5 rounded-full border-2 ${
             isP1
-              ? "bg-[var(--sys-color-text-primary)] border-[var(--sys-color-surface-container)]"
-              : "bg-[var(--sys-color-surface-lowest)] border-[var(--sys-color-text-primary)]"
+              ? "bg-[#221d04] border-[var(--sys-color-surface-container)]"
+              : "bg-[#e6c87f] border-[#221d04]"
           }`}
         />
       )}
@@ -788,9 +759,10 @@ export function Connect4Game() {
                   </li>
                   <li>
                     <strong>Zero-colour clarity:</strong> Player 1 plays smooth
-                    raised ivory discs; Player 2 plays grooved charcoal discs with
-                    a dashed inner collar — distinct by icon silhouette, luminance,
-                    and rim geometry.
+                    turned ivory boxwood discs inlaid with a bronze bezel; Player
+                    2 plays grooved espresso-ebony discs notched with a brushed
+                    brass collar — distinct by icon silhouette, wood tone, and
+                    rim geometry.
                   </li>
                   <li>
                     <strong>Switch emblems anytime:</strong> Pick Café, Critters,
@@ -855,16 +827,11 @@ export function Connect4Game() {
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="w-4 h-4 rounded-full bg-[var(--sys-color-surface-lowest)] border border-[var(--sys-color-text-primary)] text-[var(--sys-color-text-primary)] flex items-center justify-center shrink-0"
-                    >
-                      <EmblemIcon
-                        iconKey={pair.p1.iconKey}
-                        className="w-2.5 h-2.5"
-                        strokeWidth={2.4}
-                      />
-                    </span>
+                    <WoodenConnect4Token
+                      player={1}
+                      iconKey={pair.p1.iconKey}
+                      className="w-5 h-5 shrink-0"
+                    />
                     <span>Move first · You</span>
                   </button>
                   <button
@@ -877,16 +844,11 @@ export function Connect4Game() {
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="w-4 h-4 rounded-full bg-[var(--sys-color-text-primary)] text-[var(--sys-color-surface-lowest)] flex items-center justify-center shrink-0"
-                    >
-                      <EmblemIcon
-                        iconKey={pair.p2.iconKey}
-                        className="w-2.5 h-2.5"
-                        strokeWidth={2.4}
-                      />
-                    </span>
+                    <WoodenConnect4Token
+                      player={2}
+                      iconKey={pair.p2.iconKey}
+                      className="w-5 h-5 shrink-0"
+                    />
                     <span>Move second · Bot</span>
                   </button>
                 </div>
@@ -906,16 +868,11 @@ export function Connect4Game() {
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="w-4 h-4 rounded-full bg-[var(--sys-color-surface-lowest)] border border-[var(--sys-color-text-primary)] text-[var(--sys-color-text-primary)] flex items-center justify-center shrink-0"
-                    >
-                      <EmblemIcon
-                        iconKey={pair.p1.iconKey}
-                        className="w-2.5 h-2.5"
-                        strokeWidth={2.4}
-                      />
-                    </span>
+                    <WoodenConnect4Token
+                      player={1}
+                      iconKey={pair.p1.iconKey}
+                      className="w-5 h-5 shrink-0"
+                    />
                     <span>Player 1 first</span>
                   </button>
                   <button
@@ -928,16 +885,11 @@ export function Connect4Game() {
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
                     }`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="w-4 h-4 rounded-full bg-[var(--sys-color-text-primary)] text-[var(--sys-color-surface-lowest)] flex items-center justify-center shrink-0"
-                    >
-                      <EmblemIcon
-                        iconKey={pair.p2.iconKey}
-                        className="w-2.5 h-2.5"
-                        strokeWidth={2.4}
-                      />
-                    </span>
+                    <WoodenConnect4Token
+                      player={2}
+                      iconKey={pair.p2.iconKey}
+                      className="w-5 h-5 shrink-0"
+                    />
                     <span>Player 2 first</span>
                   </button>
                 </div>
@@ -1449,7 +1401,7 @@ export function Connect4Game() {
                             ? activeOpponent === "bot"
                               ? "Your turn · smooth disc"
                               : "Active turn · smooth disc"
-                            : "Smooth ivory disc"}
+                            : "Ivory boxwood disc"}
                       </div>
                     </div>
                   </div>
@@ -1479,7 +1431,7 @@ export function Connect4Game() {
                             ? "Thinking…"
                             : !isFinished && currentPlayer === 2
                               ? "Active turn · grooved disc"
-                              : "Grooved charcoal disc"}
+                              : "Espresso-ebony disc"}
                       </div>
                     </div>
                   </div>
@@ -1581,7 +1533,7 @@ export function Connect4Game() {
                         setEmblemPairId(item.id);
                       }}
                       aria-pressed={selected}
-                      className={`min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors cursor-pointer flex items-center justify-between gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                      className={`min-h-[44px] px-2.5 py-2 rounded-xl border text-left transition-colors cursor-pointer flex items-center justify-between gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sys-color-border-focus)] ${
                         selected
                           ? "bg-[var(--sys-color-surface-low)] border-[var(--sys-color-text-primary)] text-[var(--sys-color-text-primary)]"
                           : "bg-transparent border-[var(--sys-color-border-subtle)] text-[var(--sys-color-text-secondary)] hover:bg-[var(--sys-color-surface-low)]"
@@ -1590,21 +1542,17 @@ export function Connect4Game() {
                       <span className="text-xs font-medium whitespace-nowrap">
                         {item.label}
                       </span>
-                      <span className="inline-flex items-center gap-1 shrink-0">
-                        <span className="w-5 h-5 rounded-full bg-[var(--sys-color-surface-lowest)] border border-[var(--sys-color-text-primary)] text-[var(--sys-color-text-primary)] flex items-center justify-center">
-                          <EmblemIcon
-                            iconKey={item.p1.iconKey}
-                            className="w-3 h-3"
-                            strokeWidth={2.2}
-                          />
-                        </span>
-                        <span className="w-5 h-5 rounded-full bg-[var(--sys-color-text-primary)] text-[var(--sys-color-surface-lowest)] flex items-center justify-center">
-                          <EmblemIcon
-                            iconKey={item.p2.iconKey}
-                            className="w-3 h-3"
-                            strokeWidth={2.2}
-                          />
-                        </span>
+                      <span className="inline-flex items-center gap-0.5 shrink-0">
+                        <WoodenConnect4Token
+                          player={1}
+                          iconKey={item.p1.iconKey}
+                          className="w-[22px] h-[22px]"
+                        />
+                        <WoodenConnect4Token
+                          player={2}
+                          iconKey={item.p2.iconKey}
+                          className="w-[22px] h-[22px]"
+                        />
                       </span>
                     </button>
                   );

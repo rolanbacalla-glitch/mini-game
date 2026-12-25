@@ -7,8 +7,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
-  Coffee,
-  Croissant,
   Flame,
   Link2,
   Lock,
@@ -18,6 +16,7 @@ import {
 } from "lucide-react";
 import { TopBar } from "@/components/TopBar";
 import { StauntonPiece } from "@/components/chess/StauntonPiece";
+import { WoodenConnect4Token } from "@/components/connect-4/WoodenConnect4Token";
 import { WoodenDraughtsPiece } from "@/components/draughts/WoodenDraughtsPiece";
 import {
   Accordion,
@@ -117,14 +116,18 @@ function Connect4PreviewGraphic() {
             className="w-5 h-5 rounded-full bg-[var(--sys-color-surface-canvas)] flex items-center justify-center"
           >
             {v === 1 && (
-              <span className="w-4.5 h-4.5 rounded-full bg-[var(--sys-color-surface-lowest)] border border-[var(--sys-color-text-primary)] text-[var(--sys-color-text-primary)] flex items-center justify-center">
-                <Coffee className="w-2.5 h-2.5" strokeWidth={2.3} aria-hidden="true" />
-              </span>
+              <WoodenConnect4Token
+                player={1}
+                iconKey="coffee"
+                className="w-5 h-5"
+              />
             )}
             {v === 2 && (
-              <span className="w-4.5 h-4.5 rounded-full bg-[var(--sys-color-text-primary)] text-[var(--sys-color-surface-lowest)] flex items-center justify-center">
-                <Croissant className="w-2.5 h-2.5" strokeWidth={2.3} aria-hidden="true" />
-              </span>
+              <WoodenConnect4Token
+                player={2}
+                iconKey="croissant"
+                className="w-5 h-5"
+              />
             )}
           </div>
         ))}
