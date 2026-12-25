@@ -952,9 +952,9 @@ export function Connect4Game() {
                 })}
               </div>
 
-              {/* Architectural Matte Tabletop Frame */}
+              {/* Heritage Walnut Tabletop Frame — tuned for both ivory & ebony 3D discs */}
               <div
-                className="relative rounded-[22px] sm:rounded-[26px] bg-[var(--sys-color-surface-container)] border border-[var(--sys-color-border-subtle)] p-2.5 sm:p-4 shadow-[0_14px_34px_-18px_rgba(0,0,0,0.22)]"
+                className="relative rounded-[22px] sm:rounded-[26px] bg-[var(--connect4-frame-bg)] border border-[var(--connect4-frame-border)] p-2.5 sm:p-4 shadow-[0_14px_34px_-18px_rgba(0,0,0,0.34)]"
                 onMouseLeave={() => setHoveredCol(null)}
               >
                 {/* 7x6 Slot Matrix */}
@@ -1016,9 +1016,9 @@ export function Connect4Game() {
                               : "cursor-default"
                           } ${
                             isColumnHovered && canHumanDrop && !colFull
-                              ? "bg-[var(--sys-color-bg-surface-active)]"
-                              : "bg-[var(--sys-color-surface-canvas)]"
-                          } shadow-[inset_0_2px_5px_rgba(0,0,0,0.12)]`}
+                              ? "bg-[var(--connect4-slot-hover)]"
+                              : "bg-[var(--connect4-slot-bg)]"
+                          } shadow-[inset_0_2px_6px_rgba(24,15,6,0.28)]`}
                         >
                           {/* Landing target ghost silhouette */}
                           {isLandingTarget && (

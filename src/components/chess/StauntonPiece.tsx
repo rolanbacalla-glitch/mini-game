@@ -66,8 +66,8 @@ export function StauntonPiece({
       {showContactShadow && (
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute bottom-[6%] left-1/2 -translate-x-1/2 w-[56%] h-[13%] rounded-full blur-[2px] ${
-            onDarkSquare ? "bg-black/65" : "bg-[#221d04]/38"
+          className={`pointer-events-none absolute bottom-[5%] left-1/2 -translate-x-1/2 w-[60%] h-[14%] rounded-full blur-[2px] ${
+            onDarkSquare ? "bg-black/55" : "bg-[#2b1d10]/45"
           }`}
         />
       )}
@@ -78,9 +78,13 @@ export function StauntonPiece({
         draggable={false}
         referrerPolicy="no-referrer"
         className={`relative z-10 w-full h-full object-contain select-none pointer-events-none ${
-          onDarkSquare
-            ? "drop-shadow-[0_2px_3px_rgba(0,0,0,0.55)]"
-            : "drop-shadow-[0_2px_3px_rgba(34,29,4,0.34)]"
+          player === 1
+            ? onDarkSquare
+              ? "drop-shadow-[0_1px_1.2px_rgba(24,15,8,0.7)] drop-shadow-[0_3px_4px_rgba(0,0,0,0.45)]"
+              : "drop-shadow-[0_0_1.3px_rgba(38,25,12,0.92)] drop-shadow-[0_2px_3px_rgba(38,25,12,0.45)]"
+            : onDarkSquare
+              ? "drop-shadow-[0_0_1px_rgba(242,226,192,0.52)] drop-shadow-[0_2px_3.5px_rgba(0,0,0,0.62)]"
+              : "drop-shadow-[0_1px_1.5px_rgba(38,25,12,0.55)] drop-shadow-[0_2px_3px_rgba(38,25,12,0.34)]"
         }`}
       />
     </span>

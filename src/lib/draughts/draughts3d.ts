@@ -163,7 +163,7 @@ export function getDraughtsSprites(): Promise<DraughtsSpriteMap | null> {
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = 1.04;
 
       const scene = new THREE.Scene();
 
@@ -219,11 +219,11 @@ export function getDraughtsSprites(): Promise<DraughtsSpriteMap | null> {
         const mats = isLight ? lightMats : darkMats;
         const crownMat = isLight ? darkCrownMat : goldCrownMat;
 
-        // Crisp rim highlights keep dark espresso-ebony discs cleanly separated on #221D04 squares
-        rimLight.intensity = isLight ? 1.5 : 3.2;
-        backRim.intensity = isLight ? 1.0 : 2.15;
-        keyLight.intensity = isLight ? 2.15 : 2.95;
-        fillLight.intensity = isLight ? 0.72 : 1.25;
+        // Calibrated studio lighting matching Staunton chess set: rich ivory grain & crisp satin ebony
+        rimLight.intensity = isLight ? 1.15 : 2.35;
+        backRim.intensity = isLight ? 0.8 : 1.55;
+        keyLight.intensity = isLight ? 1.85 : 2.35;
+        fillLight.intensity = isLight ? 0.55 : 0.92;
 
         for (const isKing of [false, true]) {
           const piece = buildDraughtsMesh(

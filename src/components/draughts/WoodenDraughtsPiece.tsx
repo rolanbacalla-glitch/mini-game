@@ -68,8 +68,8 @@ export function WoodenDraughtsPiece({
       {showContactShadow && (
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute bottom-[12%] left-1/2 -translate-x-1/2 w-[74%] h-[22%] rounded-full blur-[2px] ${
-            onDarkSquare ? "bg-black/65" : "bg-[#221d04]/38"
+          className={`pointer-events-none absolute bottom-[12%] left-1/2 -translate-x-1/2 w-[76%] h-[22%] rounded-full blur-[2px] ${
+            onDarkSquare ? "bg-black/55" : "bg-[#2b1d10]/45"
           }`}
         />
       )}
@@ -80,9 +80,13 @@ export function WoodenDraughtsPiece({
         draggable={false}
         referrerPolicy="no-referrer"
         className={`relative z-10 w-full h-full object-contain select-none pointer-events-none ${
-          onDarkSquare
-            ? "drop-shadow-[0_2px_3px_rgba(0,0,0,0.58)]"
-            : "drop-shadow-[0_2px_3px_rgba(34,29,4,0.34)]"
+          player === 1
+            ? onDarkSquare
+              ? "drop-shadow-[0_1px_1.2px_rgba(24,15,8,0.68)] drop-shadow-[0_2.5px_3.5px_rgba(0,0,0,0.48)]"
+              : "drop-shadow-[0_0_1.3px_rgba(38,25,12,0.9)] drop-shadow-[0_2px_3px_rgba(38,25,12,0.42)]"
+            : onDarkSquare
+              ? "drop-shadow-[0_0_1px_rgba(242,226,192,0.55)] drop-shadow-[0_2px_3.5px_rgba(0,0,0,0.6)]"
+              : "drop-shadow-[0_1px_1.5px_rgba(38,25,12,0.52)] drop-shadow-[0_2px_3px_rgba(38,25,12,0.34)]"
         }`}
       />
     </span>

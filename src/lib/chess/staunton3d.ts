@@ -41,10 +41,10 @@ function createWoodTextures(variant: "light" | "dark"): {
 
   const rng = mulberry32(variant === "light" ? 1849 : 2027);
 
-  // Base wood tone (Ivory Boxwood vs. Deep Espresso-Ebony matching Option 1)
-  const baseR = variant === "light" ? 236 : 49;
-  const baseG = variant === "light" ? 214 : 36;
-  const baseB = variant === "light" ? 168 : 25;
+  // Base wood tone (Warm Ivory Boxwood vs. Deep Espresso-Ebony — calibrated for walnut/maple board)
+  const baseR = variant === "light" ? 242 : 44;
+  const baseG = variant === "light" ? 228 : 33;
+  const baseB = variant === "light" ? 194 : 24;
 
   const cImg = cCtx.createImageData(size, size);
   const bImg = bCtx.createImageData(size, size);
@@ -72,7 +72,7 @@ function createWoodTextures(variant: "light" | "dark"): {
       const grain = rings * 0.55 + fineFiber * 0.35 + (micro - 0.5) * 0.08;
 
       const idx = (y * size + x) * 4;
-      const amp = variant === "light" ? 19 : 14;
+      const amp = variant === "light" ? 22 : 13;
       const r = Math.max(0, Math.min(255, Math.round(baseR + grain * amp)));
       const g = Math.max(0, Math.min(255, Math.round(baseG + grain * (amp * 0.88))));
       const b = Math.max(0, Math.min(255, Math.round(baseB + grain * (amp * 0.72))));
@@ -124,16 +124,16 @@ export function createStauntonMaterialSet(
   textures.roughnessMap.anisotropy = maxAnisotropy;
 
   const wood = new THREE.MeshPhysicalMaterial({
-    color: variant === "light" ? 0xffffff : 0xf4ece2,
+    color: variant === "light" ? 0xfcf6e8 : 0xf0e6d8,
     map: textures.map,
     bumpMap: textures.bumpMap,
-    bumpScale: variant === "light" ? 0.012 : 0.014,
+    bumpScale: variant === "light" ? 0.018 : 0.014,
     roughnessMap: textures.roughnessMap,
-    roughness: variant === "light" ? 0.56 : 0.48,
+    roughness: variant === "light" ? 0.62 : 0.54,
     metalness: 0.02,
-    clearcoat: variant === "light" ? 0.28 : 0.42,
-    clearcoatRoughness: variant === "light" ? 0.3 : 0.24,
-    envMapIntensity: variant === "light" ? 0.68 : 0.95,
+    clearcoat: variant === "light" ? 0.18 : 0.28,
+    clearcoatRoughness: variant === "light" ? 0.36 : 0.28,
+    envMapIntensity: variant === "light" ? 0.44 : 0.56,
   });
 
   // Darker recess material for Bishop mitre cut & Rook interior well
@@ -687,7 +687,7 @@ export function getStauntonSprites(): Promise<StauntonSpriteMap | null> {
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = 1.04;
 
       const scene = new THREE.Scene();
 
@@ -733,11 +733,11 @@ export function getStauntonSprites(): Promise<StauntonSpriteMap | null> {
         const isLight = player === 1;
         const mats = isLight ? lightMats : darkMats;
 
-        // Boost rim highlights slightly on dark espresso-ebony pieces so edges pop on #221D04 squares
-        rimLight.intensity = isLight ? 1.55 : 2.95;
-        backRim.intensity = isLight ? 1.0 : 1.95;
-        keyLight.intensity = isLight ? 2.15 : 2.85;
-        fillLight.intensity = isLight ? 0.72 : 1.15;
+        // Calibrated studio rim & key balance: sculptural ivory shading and deep satin ebony edges
+        rimLight.intensity = isLight ? 1.15 : 2.35;
+        backRim.intensity = isLight ? 0.8 : 1.55;
+        keyLight.intensity = isLight ? 1.85 : 2.35;
+        fillLight.intensity = isLight ? 0.55 : 0.92;
 
         for (const type of types) {
           const piece = buildPieceMesh(type, mats.wood, mats.recess, mats.felt);

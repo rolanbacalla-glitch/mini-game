@@ -109,11 +109,11 @@ function Connect4PreviewGraphic() {
 
   return (
     <div className="w-full h-36 rounded-xl bg-[var(--sys-color-surface-low)] border border-[var(--sys-color-border-subtle)] p-3 flex items-center justify-center">
-      <div className="rounded-xl bg-[var(--sys-color-surface-container)] border border-[var(--sys-color-border-subtle)] p-2 grid grid-cols-5 gap-1.5">
+      <div className="rounded-xl bg-[var(--connect4-frame-bg)] border border-[var(--connect4-frame-border)] p-2 grid grid-cols-5 gap-1.5">
         {cells.map((v, idx) => (
           <div
             key={idx}
-            className="w-5 h-5 rounded-full bg-[var(--sys-color-surface-canvas)] flex items-center justify-center"
+            className="w-5 h-5 rounded-full bg-[var(--connect4-slot-bg)] shadow-[inset_0_1px_2px_rgba(24,15,6,0.3)] flex items-center justify-center"
           >
             {v === 1 && (
               <WoodenConnect4Token

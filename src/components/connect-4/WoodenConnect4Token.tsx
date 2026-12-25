@@ -115,7 +115,11 @@ export function WoodenConnect4Token({
         aria-hidden="true"
         draggable={false}
         referrerPolicy="no-referrer"
-        className="relative z-10 w-full h-full object-contain select-none pointer-events-none drop-shadow-[0_2px_3px_rgba(0,0,0,0.32)]"
+        className={`relative z-10 w-full h-full object-contain select-none pointer-events-none ${
+          player === 1
+            ? "drop-shadow-[0_0_1.2px_rgba(36,24,12,0.82)] drop-shadow-[0_2px_3px_rgba(24,16,8,0.4)]"
+            : "drop-shadow-[0_0_1px_rgba(242,226,192,0.42)] drop-shadow-[0_2px_3.5px_rgba(0,0,0,0.55)]"
+        }`}
       />
     </span>
   );

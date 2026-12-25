@@ -113,14 +113,14 @@ function DraughtsDisc({
       <span
         className={`relative w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
           piece.player === 1
-            ? "bg-[#ffffff] border-[#221d04]/30"
-            : "bg-[#221d04] border-[#221d04] dark:border-white/25"
+            ? "bg-[#75563b] border-[#3e2b1b]/50"
+            : "bg-[#ccb491] border-[#6f543b]/45"
         }`}
       >
         <WoodenDraughtsPiece
           player={piece.player}
           king={piece.king}
-          onDarkSquare={piece.player === 2}
+          onDarkSquare={piece.player === 1}
           className="w-8 h-8"
         />
       </span>
@@ -982,10 +982,10 @@ export function DraughtsGame() {
                                 {displayColIdx === 0 && (
                                   <span
                                     aria-hidden="true"
-                                    className={`hidden sm:block pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] font-medium leading-none ${
+                                    className={`hidden sm:block pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] font-semibold leading-none ${
                                       playable
-                                        ? "text-white/55"
-                                        : "text-[#221d04]/55"
+                                        ? "text-[#f4ead5]/82"
+                                        : "text-[#3d2b1a]/78"
                                     }`}
                                   >
                                     {BOARD_SIZE - row}
@@ -994,10 +994,10 @@ export function DraughtsGame() {
                                 {displayRowIdx === BOARD_SIZE - 1 && (
                                   <span
                                     aria-hidden="true"
-                                    className={`hidden sm:block pointer-events-none absolute bottom-0.5 right-1 font-mono text-[9px] font-medium leading-none ${
+                                    className={`hidden sm:block pointer-events-none absolute bottom-0.5 right-1 font-mono text-[9px] font-semibold leading-none ${
                                       playable
-                                        ? "text-white/55"
-                                        : "text-[#221d04]/55"
+                                        ? "text-[#f4ead5]/82"
+                                        : "text-[#3d2b1a]/78"
                                     }`}
                                   >
                                     {FILE_LABELS[col]}

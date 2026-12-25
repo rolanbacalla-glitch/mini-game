@@ -46,8 +46,8 @@
 
   --glass-regular-bg: linear-gradient(
     135deg,
-    oklch(1 0 0 / 0.86) 0%,
-    oklch(0.97 0.008 var(--seed-hue) / 0.78) 100%
+    oklch(0.99 0.003 var(--seed-hue) / 0.95) 0%,
+    oklch(0.97 0.008 var(--seed-hue) / 0.92) 100%
   );
   --glass-specular-border: oklch(0.15 0.02 var(--seed-hue) / 0.14);
   --glass-shadow:
@@ -70,20 +70,24 @@
   --tile-teal-fill: oklch(0.56 0.12 204);
   --tile-teal-stroke: oklch(0.44 0.11 204);
 
-  /* Theme-invariant Classic High-Contrast Board & Piece Tokens (1:1 Reference Match) */
-  --board-square-light: #ffffff;
-  --board-square-dark: #221d04;
-  --board-square-last-light: #efe8c2;
-  --board-square-last-dark: #443b11;
-  --board-frame-border: #221d04;
-  --piece-white-bg: #ffffff;
-  --piece-white-fg: #221d04;
-  --piece-white-border: #221d04;
-  --piece-white-inner: rgba(34, 29, 4, 0.28);
-  --piece-black-bg: #221d04;
-  --piece-black-fg: #ffffff;
-  --piece-black-border: #ffffff;
-  --piece-black-inner: rgba(255, 255, 255, 0.55);
+  /* Heritage Maple & Walnut Board Palette — tuned for 3D ivory boxwood & espresso-ebony contrast */
+  --board-square-light: #ccb491;
+  --board-square-dark: #75563b;
+  --board-square-last-light: #dec676;
+  --board-square-last-dark: #9c7f33;
+  --board-frame-border: #3e2b1b;
+  --connect4-frame-bg: #dfd1ba;
+  --connect4-frame-border: #9a8165;
+  --connect4-slot-bg: #9c8162;
+  --connect4-slot-hover: #ae9475;
+  --piece-white-bg: #f5ecd8;
+  --piece-white-fg: #2b1e14;
+  --piece-white-border: #2b1e14;
+  --piece-white-inner: rgba(43, 30, 20, 0.28);
+  --piece-black-bg: #2b1e14;
+  --piece-black-fg: #f5ecd8;
+  --piece-black-border: #f5ecd8;
+  --piece-black-inner: rgba(245, 236, 216, 0.55);
 
   /* Cause & Effect Card Identity Tokens (Light Mode) */
   --card-cause-bg: oklch(0.985 0.025 80);
@@ -109,8 +113,8 @@
 
   --glass-regular-bg: linear-gradient(
     135deg,
-    oklch(0.20 0.022 var(--seed-hue) / 0.82) 0%,
-    oklch(0.14 0.016 var(--seed-hue) / 0.76) 100%
+    oklch(0.18 0.02 var(--seed-hue) / 0.94) 0%,
+    oklch(0.14 0.016 var(--seed-hue) / 0.91) 100%
   );
   --glass-specular-border: oklch(1 0 0 / 0.16);
   --glass-shadow:
@@ -133,20 +137,24 @@
   --tile-teal-fill: oklch(0.67 0.12 204);
   --tile-teal-stroke: oklch(0.51 0.11 204);
 
-  /* Theme-invariant Classic High-Contrast Board & Piece Tokens (Dark Mode) */
-  --board-square-light: #ffffff;
-  --board-square-dark: #221d04;
-  --board-square-last-light: #efe8c2;
-  --board-square-last-dark: #443b11;
-  --board-frame-border: rgba(255, 255, 255, 0.26);
-  --piece-white-bg: #ffffff;
-  --piece-white-fg: #221d04;
-  --piece-white-border: #221d04;
-  --piece-white-inner: rgba(34, 29, 4, 0.28);
-  --piece-black-bg: #221d04;
-  --piece-black-fg: #ffffff;
-  --piece-black-border: #ffffff;
-  --piece-black-inner: rgba(255, 255, 255, 0.55);
+  /* Heritage Maple & Walnut Board Palette (Dark Mode — glare-free, crisp 3D piece contrast) */
+  --board-square-light: #ccb491;
+  --board-square-dark: #75563b;
+  --board-square-last-light: #dec676;
+  --board-square-last-dark: #9c7f33;
+  --board-frame-border: #6f543b;
+  --connect4-frame-bg: #3b2d20;
+  --connect4-frame-border: #6f543b;
+  --connect4-slot-bg: #927758;
+  --connect4-slot-hover: #a78c6d;
+  --piece-white-bg: #f5ecd8;
+  --piece-white-fg: #2b1e14;
+  --piece-white-border: #2b1e14;
+  --piece-white-inner: rgba(43, 30, 20, 0.28);
+  --piece-black-bg: #2b1e14;
+  --piece-black-fg: #f5ecd8;
+  --piece-black-border: #f5ecd8;
+  --piece-black-inner: rgba(245, 236, 216, 0.55);
 
   /* Cause & Effect Card Identity Tokens (Dark Mode) */
   --card-cause-bg: oklch(0.22 0.042 74);

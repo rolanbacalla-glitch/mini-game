@@ -149,14 +149,14 @@ function ChessToken({
       <span
         className={`relative w-9 h-9 rounded-lg flex items-center justify-center shrink-0 border ${
           piece.player === 1
-            ? "bg-[#ffffff] border-[#221d04]/30"
-            : "bg-[#221d04] border-[#221d04] dark:border-white/25"
+            ? "bg-[#75563b] border-[#3e2b1b]/50"
+            : "bg-[#ccb491] border-[#6f543b]/45"
         }`}
       >
         <StauntonPiece
           type={piece.type}
           player={piece.player}
-          onDarkSquare={piece.player === 2}
+          onDarkSquare={piece.player === 1}
           className="w-8 h-8"
         />
       </span>
@@ -923,7 +923,7 @@ export function ChessGame() {
                     type="button"
                     aria-pressed={humanSide === 1}
                     onClick={() => handleSelectHumanSide(1)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
                       humanSide === 1
                         ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
@@ -931,17 +931,18 @@ export function ChessGame() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
+                      className="w-4 h-4 rounded-[3px] bg-[#75563b] border border-[#3e2b1b]/50 flex items-center justify-center shrink-0"
                     >
-                      <StauntonPiece type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
+                      <StauntonPiece type="k" player={1} onDarkSquare={true} className="w-3.5 h-3.5" />
                     </span>
-                    <span>Move first · White</span>
+                    <span className="sm:hidden">First · White</span>
+                    <span className="hidden sm:inline">Move first · White</span>
                   </button>
                   <button
                     type="button"
                     aria-pressed={humanSide === 2}
                     onClick={() => handleSelectHumanSide(2)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
                       humanSide === 2
                         ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
@@ -949,11 +950,12 @@ export function ChessGame() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
+                      className="w-4 h-4 rounded-[3px] bg-[#ccb491] border border-[#6f543b]/45 flex items-center justify-center shrink-0"
                     >
                       <StauntonPiece type="k" player={2} onDarkSquare={false} className="w-3.5 h-3.5" />
                     </span>
-                    <span>Move second · Black</span>
+                    <span className="sm:hidden">Second · Black</span>
+                    <span className="hidden sm:inline">Move second · Black</span>
                   </button>
                 </div>
               ) : (
@@ -966,7 +968,7 @@ export function ChessGame() {
                     type="button"
                     aria-pressed={whiteOwnerIn2P === 1}
                     onClick={() => handleSelectWhiteOwnerIn2P(1)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
                       whiteOwnerIn2P === 1
                         ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
@@ -974,9 +976,9 @@ export function ChessGame() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
+                      className="w-4 h-4 rounded-[3px] bg-[#75563b] border border-[#3e2b1b]/50 flex items-center justify-center shrink-0"
                     >
-                      <StauntonPiece type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
+                      <StauntonPiece type="k" player={1} onDarkSquare={true} className="w-3.5 h-3.5" />
                     </span>
                     <span>Player 1 · White</span>
                   </button>
@@ -984,7 +986,7 @@ export function ChessGame() {
                     type="button"
                     aria-pressed={whiteOwnerIn2P === 2}
                     onClick={() => handleSelectWhiteOwnerIn2P(2)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
                       whiteOwnerIn2P === 2
                         ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
@@ -992,9 +994,9 @@ export function ChessGame() {
                   >
                     <span
                       aria-hidden="true"
-                      className="w-4 h-4 rounded-[3px] bg-[#ffffff] border border-[#221d04]/25 flex items-center justify-center shrink-0"
+                      className="w-4 h-4 rounded-[3px] bg-[#75563b] border border-[#3e2b1b]/50 flex items-center justify-center shrink-0"
                     >
-                      <StauntonPiece type="k" player={1} onDarkSquare={false} className="w-3.5 h-3.5" />
+                      <StauntonPiece type="k" player={1} onDarkSquare={true} className="w-3.5 h-3.5" />
                     </span>
                     <span>Player 2 · White</span>
                   </button>
@@ -1053,14 +1055,14 @@ export function ChessGame() {
                           <span
                             className={`w-7 h-7 rounded-md flex items-center justify-center border ${
                               currentPlayer === 1
-                                ? "bg-[#ffffff] border-[#221d04]/25"
-                                : "bg-[#221d04] border-[#221d04]"
+                                ? "bg-[#75563b] border-[#3e2b1b]/50"
+                                : "bg-[#ccb491] border-[#6f543b]/45"
                             }`}
                           >
                             <StauntonPiece
                               type={promoType}
                               player={currentPlayer}
-                              onDarkSquare={currentPlayer === 2}
+                              onDarkSquare={currentPlayer === 1}
                               className="w-6 h-6"
                             />
                           </span>
@@ -1164,10 +1166,10 @@ export function ChessGame() {
                                 {displayColIdx === 0 && (
                                   <span
                                     aria-hidden="true"
-                                    className={`hidden sm:block pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] font-medium leading-none ${
+                                    className={`hidden sm:block pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] font-semibold leading-none ${
                                       darkSq
-                                        ? "text-white/55"
-                                        : "text-[#221d04]/55"
+                                        ? "text-[#f4ead5]/82"
+                                        : "text-[#3d2b1a]/78"
                                     }`}
                                   >
                                     {BOARD_SIZE - row}
@@ -1176,10 +1178,10 @@ export function ChessGame() {
                                 {displayRowIdx === BOARD_SIZE - 1 && (
                                   <span
                                     aria-hidden="true"
-                                    className={`hidden sm:block pointer-events-none absolute bottom-0.5 right-1 font-mono text-[9px] font-medium leading-none ${
+                                    className={`hidden sm:block pointer-events-none absolute bottom-0.5 right-1 font-mono text-[9px] font-semibold leading-none ${
                                       darkSq
-                                        ? "text-white/55"
-                                        : "text-[#221d04]/55"
+                                        ? "text-[#f4ead5]/82"
+                                        : "text-[#3d2b1a]/78"
                                     }`}
                                   >
                                     {FILE_LABELS[col]}
@@ -1201,8 +1203,8 @@ export function ChessGame() {
                                       isCaptureTarget
                                         ? "w-[58%] h-[58%] border-[2.5px] border-[#c89f24] bg-[#c89f24]/15"
                                         : darkSq
-                                          ? "w-[28%] h-[28%] bg-white/45"
-                                          : "w-[28%] h-[28%] bg-[#221d04]/30"
+                                          ? "w-[28%] h-[28%] bg-[#f4ead5]/58"
+                                          : "w-[28%] h-[28%] bg-[#3d2b1a]/38"
                                     }`}
                                   >
                                     {isCaptureTarget && (

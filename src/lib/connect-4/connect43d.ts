@@ -485,7 +485,7 @@ export function getConnect4Sprites(): Promise<Connect4SpriteMap | null> {
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.12;
+      renderer.toneMappingExposure = 1.04;
 
       const scene = new THREE.Scene();
 
@@ -541,10 +541,10 @@ export function getConnect4Sprites(): Promise<Connect4SpriteMap | null> {
         const mats = isLight ? lightMats : darkMats;
         const emblemMat = isLight ? darkBronzeMat : brushedBrassMat;
 
-        rimLight.intensity = isLight ? 1.55 : 3.05;
-        backRim.intensity = isLight ? 1.0 : 2.05;
-        keyLight.intensity = isLight ? 2.1 : 2.85;
-        fillLight.intensity = isLight ? 0.78 : 1.25;
+        rimLight.intensity = isLight ? 1.15 : 2.35;
+        backRim.intensity = isLight ? 0.8 : 1.55;
+        keyLight.intensity = isLight ? 1.82 : 2.35;
+        fillLight.intensity = isLight ? 0.58 : 0.94;
 
         const token = buildConnect4TokenMesh(
           player,
