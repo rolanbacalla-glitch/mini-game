@@ -816,9 +816,9 @@ export function ChessGame() {
     <div className="min-h-screen flex flex-col">
       <TopBar backHref="/" title="Chess" />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-16">
+      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-3 sm:pt-5 pb-14 sm:pb-16">
         {/* Top Mode Switcher & Clean Unboxed Metadata */}
-        <div className="w-full flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div className="w-full flex flex-wrap items-center justify-between gap-2.5 mb-3 sm:mb-6">
           <Tabs value={mode} onValueChange={(v) => setMode(v as GameMode)}>
             <TabsList aria-label="Game mode">
               <TabsTrigger value="daily">Daily Match</TabsTrigger>
@@ -907,9 +907,10 @@ export function ChessGame() {
             className="flex flex-col items-center w-full"
           >
             {/* First-Move / Side Choice Bar — White Always Moves First */}
-            <div className="w-full max-w-[540px] flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-              <span className="text-xs text-[var(--sys-color-text-secondary)]">
-                White always moves first
+            <div className="w-full max-w-[540px] flex items-center justify-between gap-2 mb-2 sm:mb-3 px-0.5">
+              <span className="text-xs text-[var(--sys-color-text-secondary)] whitespace-nowrap">
+                <span className="sm:hidden">White 1st</span>
+                <span className="hidden sm:inline">White always moves first</span>
               </span>
 
               {activeOpponent === "bot" ? (
@@ -979,7 +980,7 @@ export function ChessGame() {
                     >
                       <StauntonPiece type="k" player={1} onDarkSquare={true} className="w-3.5 h-3.5" />
                     </span>
-                    <span>Player 1 · White</span>
+                    <span>P1 · White</span>
                   </button>
                   <button
                     type="button"
@@ -997,14 +998,14 @@ export function ChessGame() {
                     >
                       <StauntonPiece type="k" player={1} onDarkSquare={true} className="w-3.5 h-3.5" />
                     </span>
-                    <span>Player 2 · White</span>
+                    <span>P2 · White</span>
                   </button>
                 </div>
               )}
             </div>
 
             {/* Quiet Contextual Turn Prompt */}
-            <div className="w-full max-w-[540px] flex items-center justify-between mb-2.5 px-1 text-xs text-[var(--sys-color-text-secondary)]">
+            <div className="w-full max-w-[540px] flex items-center justify-between mb-2 sm:mb-2.5 px-1 text-xs text-[var(--sys-color-text-secondary)]">
               <span className="font-medium text-[var(--sys-color-text-primary)]">
                 {isFinished
                   ? outcomeTitle
@@ -1161,14 +1162,14 @@ export function ChessGame() {
                                     : ""
                                 } ${canClick ? "cursor-pointer" : "cursor-default"}`}
                               >
-                                {/* Subtle edge rank/file labels on desktop */}
+                                {/* Subtle edge rank/file labels on all screens */}
                                 {displayColIdx === 0 && (
                                   <span
                                     aria-hidden="true"
-                                    className={`hidden sm:block pointer-events-none absolute top-0.5 left-1 font-mono text-[9px] font-semibold leading-none ${
+                                    className={`block pointer-events-none absolute top-0.5 left-0.5 sm:left-1 font-mono text-[8px] sm:text-[9px] font-semibold leading-none ${
                                       darkSq
-                                        ? "text-[#f4ead5]/82"
-                                        : "text-[#3d2b1a]/78"
+                                        ? "text-[#f4ead5]/85"
+                                        : "text-[#3d2b1a]/80"
                                     }`}
                                   >
                                     {BOARD_SIZE - row}
@@ -1177,10 +1178,10 @@ export function ChessGame() {
                                 {displayRowIdx === BOARD_SIZE - 1 && (
                                   <span
                                     aria-hidden="true"
-                                    className={`hidden sm:block pointer-events-none absolute bottom-0.5 right-1 font-mono text-[9px] font-semibold leading-none ${
+                                    className={`block pointer-events-none absolute bottom-0.5 right-0.5 sm:right-1 font-mono text-[8px] sm:text-[9px] font-semibold leading-none ${
                                       darkSq
-                                        ? "text-[#f4ead5]/82"
-                                        : "text-[#3d2b1a]/78"
+                                        ? "text-[#f4ead5]/85"
+                                        : "text-[#3d2b1a]/80"
                                     }`}
                                   >
                                     {FILE_LABELS[col]}
@@ -1342,6 +1343,59 @@ export function ChessGame() {
                     </AnimatePresence>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Mobile Quick Action & Material Strip */}
+            <div className="lg:hidden w-full max-w-[540px] mt-3 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={handleUndo}
+                  disabled={!canUndo}
+                  className="min-h-[40px]"
+                >
+                  <Undo2 className="w-4 h-4" />
+                  <span>Undo</span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => resetBoard(true)}
+                  className="min-h-[40px]"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>New</span>
+                </Button>
+                {mode === "2p" && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      soundEngine.playPickup();
+                      setAutoFlip(false);
+                      setManualFlipped((f) => !f);
+                    }}
+                    aria-label="Flip board"
+                    className="min-h-[40px] w-10 px-0"
+                  >
+                    <ArrowUpDown className="w-4 h-4" />
+                  </Button>
+                )}
+              </div>
+
+              <div className="text-xs font-mono tabular-nums text-[var(--sys-color-text-secondary)] truncate">
+                {materialInfo.whiteAdvantage !== 0 ? (
+                  <span>
+                    {materialInfo.whiteAdvantage > 0 ? "White" : "Black"} +
+                    {Math.abs(materialInfo.whiteAdvantage)}
+                  </span>
+                ) : (
+                  <span>
+                    {materialInfo.whiteCount + materialInfo.blackCount} pieces
+                  </span>
+                )}
               </div>
             </div>
 

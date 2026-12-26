@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Coffee, Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { soundEngine } from "@/lib/audio";
+import { PWAInstallButton } from "@/components/pwa/PWAInstallButton";
 import {
   Breadcrumbs,
   Button,
@@ -36,8 +37,8 @@ export function TopBar({ backHref, title }: TopBarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-[var(--sys-z-sticky,100)] w-full px-4 sm:px-6 pt-3">
-      <div className="max-w-5xl mx-auto liquid-glass-regular rounded-2xl px-4 py-2.5 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-[var(--sys-z-sticky,100)] w-full px-3 sm:px-6 pt-[max(0.5rem,env(safe-area-inset-top))] sm:pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <div className="max-w-5xl mx-auto liquid-glass-regular rounded-2xl px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-3 sm:gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <Link
             href="/"
@@ -64,6 +65,7 @@ export function TopBar({ backHref, title }: TopBarProps) {
         </div>
 
         <div className="flex items-center gap-2">
+          <PWAInstallButton />
           <Tooltip>
             <TooltipTrigger asChild>
               <Button

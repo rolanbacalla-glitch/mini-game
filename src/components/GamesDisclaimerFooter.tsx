@@ -18,7 +18,7 @@ export function GamesDisclaimerFooter() {
       aria-label="Games section disclaimer"
       className="w-full border-t border-[var(--sys-color-border-subtle)] bg-[var(--sys-color-surface-low)]/65"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-2.5 text-xs text-[var(--sys-color-text-secondary)] leading-relaxed max-w-3xl">
           <Scale
             className="w-4 h-4 text-[var(--sys-color-text-muted)] shrink-0 mt-0.5"

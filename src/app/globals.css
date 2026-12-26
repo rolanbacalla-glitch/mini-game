@@ -259,6 +259,13 @@ body {
   transform: rotateY(180deg);
 }
 
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

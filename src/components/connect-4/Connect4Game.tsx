@@ -696,9 +696,9 @@ export function Connect4Game() {
     <div className="min-h-screen flex flex-col">
       <TopBar backHref="/" title="Connect 4" />
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-16">
+      <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-3 sm:pt-5 pb-14 sm:pb-16">
         {/* Top Mode Bar & Clean Unboxed Metadata */}
-        <div className="w-full flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div className="w-full flex flex-wrap items-center justify-between gap-2.5 mb-3 sm:mb-6">
           <Tabs value={mode} onValueChange={(v) => setMode(v as GameMode)}>
             <TabsList aria-label="Game mode">
               <TabsTrigger value="daily">Daily Match</TabsTrigger>
@@ -803,11 +803,11 @@ export function Connect4Game() {
             className="flex flex-col items-center w-full"
           >
             {/* First-Move Choice Bar (Matches Chess side switcher) */}
-            <div className="w-full max-w-[540px] flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-              <span className="text-xs text-[var(--sys-color-text-secondary)]">
+            <div className="w-full max-w-[540px] flex items-center justify-between gap-2 mb-2 sm:mb-3 px-0.5">
+              <span className="text-xs text-[var(--sys-color-text-secondary)] whitespace-nowrap">
                 {activeOpponent === "bot"
-                  ? "Opening turn"
-                  : "Who opens first"}
+                  ? "Opens"
+                  : "First"}
               </span>
 
               {activeOpponent === "bot" ? (
@@ -820,7 +820,7 @@ export function Connect4Game() {
                     type="button"
                     aria-pressed={botStarterPlayer === 1}
                     onClick={() => handleSelectBotStarter(1)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
                       botStarterPlayer === 1
                         ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
@@ -829,15 +829,16 @@ export function Connect4Game() {
                     <WoodenConnect4Token
                       player={1}
                       iconKey={pair.p1.iconKey}
-                      className="w-5 h-5 shrink-0"
+                      className="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
                     />
-                    <span>Move first · You</span>
+                    <span className="sm:hidden">First · You</span>
+                    <span className="hidden sm:inline">Move first · You</span>
                   </button>
                   <button
                     type="button"
                     aria-pressed={botStarterPlayer === 2}
                     onClick={() => handleSelectBotStarter(2)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
                       botStarterPlayer === 2
                         ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
@@ -846,9 +847,10 @@ export function Connect4Game() {
                     <WoodenConnect4Token
                       player={2}
                       iconKey={pair.p2.iconKey}
-                      className="w-5 h-5 shrink-0"
+                      className="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
                     />
-                    <span>Move second · Bot</span>
+                    <span className="sm:hidden">Second · Bot</span>
+                    <span className="hidden sm:inline">Move second · Bot</span>
                   </button>
                 </div>
               ) : (
@@ -861,7 +863,7 @@ export function Connect4Game() {
                     type="button"
                     aria-pressed={startingPlayer === 1}
                     onClick={() => handleSelectTwoPlayerStarter(1)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
                       startingPlayer === 1
                         ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
@@ -870,15 +872,15 @@ export function Connect4Game() {
                     <WoodenConnect4Token
                       player={1}
                       iconKey={pair.p1.iconKey}
-                      className="w-5 h-5 shrink-0"
+                      className="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
                     />
-                    <span>Player 1 first</span>
+                    <span>P1 first</span>
                   </button>
                   <button
                     type="button"
                     aria-pressed={startingPlayer === 2}
                     onClick={() => handleSelectTwoPlayerStarter(2)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
+                    className={`min-h-[32px] px-2.5 py-1 rounded-[10px] text-xs font-medium whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--sys-color-border-focus)] ${
                       startingPlayer === 2
                         ? "bg-[var(--sys-color-surface-lowest)] text-[var(--sys-color-text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]"
                         : "text-[var(--sys-color-text-secondary)] hover:text-[var(--sys-color-text-primary)]"
@@ -887,9 +889,9 @@ export function Connect4Game() {
                     <WoodenConnect4Token
                       player={2}
                       iconKey={pair.p2.iconKey}
-                      className="w-5 h-5 shrink-0"
+                      className="w-4 h-4 sm:w-5 sm:h-5 shrink-0"
                     />
-                    <span>Player 2 first</span>
+                    <span>P2 first</span>
                   </button>
                 </div>
               )}
@@ -918,7 +920,7 @@ export function Connect4Game() {
               {/* Overhead Drop Preview Rail */}
               <div
                 aria-hidden="true"
-                className="grid grid-cols-7 gap-1.5 sm:gap-2.5 px-3 sm:px-4 mb-2 h-10 sm:h-11 items-end"
+                className="grid grid-cols-7 gap-1.5 sm:gap-2.5 px-3 sm:px-4 mb-1.5 sm:mb-2 h-8 sm:h-11 items-end"
               >
                 {Array.from({ length: COLS }).map((_, col) => {
                   const isActive = activePreviewCol === col && previewLandingRow !== -1;
@@ -1264,6 +1266,46 @@ export function Connect4Game() {
                 aria-hidden="true"
                 className="mx-auto w-[92%] h-2.5 rounded-b-xl bg-[var(--sys-color-surface-high)] border-x border-b border-[var(--sys-color-border-subtle)]"
               />
+            </div>
+
+            {/* Mobile Quick Action & Disc Count Strip */}
+            <div className="lg:hidden w-full max-w-[540px] mt-3 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={handleUndo}
+                  disabled={!canUndo}
+                  className="min-h-[40px]"
+                >
+                  <Undo2 className="w-4 h-4" />
+                  <span>Undo</span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() =>
+                    resetBoard(
+                      true,
+                      mode === "2p" && isFinished
+                        ? startingPlayer === 1
+                          ? 2
+                          : 1
+                        : mode === "2p"
+                          ? startingPlayer
+                          : botStarterPlayer
+                    )
+                  }
+                  className="min-h-[40px]"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  <span>New</span>
+                </Button>
+              </div>
+
+              <div className="text-xs font-mono tabular-nums text-[var(--sys-color-text-secondary)] truncate">
+                {p1Count} – {p2Count} discs
+              </div>
             </div>
 
             {/* Post-Match Outcome Strip (Sequenced smoothly after the winning line highlight) */}

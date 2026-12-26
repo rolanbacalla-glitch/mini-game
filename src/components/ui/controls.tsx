@@ -82,7 +82,7 @@ export const TabsTrigger = React.forwardRef<
   <RadixTabs.Trigger
     ref={ref}
     className={cn(
-      "min-h-10 rounded-[var(--radius-sm,8px)] px-3 text-sm font-medium text-[var(--text-secondary)] transition-colors",
+      "min-h-9 sm:min-h-10 rounded-[var(--radius-sm,8px)] px-2.5 sm:px-3 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 text-[var(--text-secondary)] transition-colors",
       "data-[state=active]:bg-[var(--bg-surface-elevated)] data-[state=active]:text-[var(--text-primary)]",
       FOCUS_RING_CLASSES,
       className

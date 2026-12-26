@@ -22,6 +22,17 @@ const STORAGE_KEY = "antigravity-theme";
 function applyThemeToDom(next: Theme) {
   document.documentElement.setAttribute("data-theme", next);
   document.documentElement.classList.toggle("dark", next === "dark");
+
+  const themeHex = next === "dark" ? "#0b0e16" : "#f9fafd";
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  if (metas.length > 0) {
+    metas.forEach((meta) => meta.setAttribute("content", themeHex));
+  } else {
+    const meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.content = themeHex;
+    document.head.appendChild(meta);
+  }
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
