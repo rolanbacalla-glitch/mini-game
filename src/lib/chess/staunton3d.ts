@@ -178,33 +178,33 @@ function makeLathe(
 
 function buildPawn(wood: THREE.Material, felt: THREE.Material): THREE.Group {
   const g = new THREE.Group();
-  const baseR = 0.44;
+  const baseR = 0.79;
   g.add(makeFeltPad(baseR, felt));
 
   const body = makeLathe(
     [
       [0.01, FELT_HEIGHT],
-      [0.44, FELT_HEIGHT],
-      [0.45, 0.085],
-      [0.43, 0.145],
-      [0.37, 0.195],
-      [0.4, 0.245],
-      [0.36, 0.3],
-      [0.29, 0.35],
-      [0.22, 0.49],
-      [0.175, 0.66],
-      [0.155, 0.8],
-      [0.275, 0.835],
-      [0.285, 0.885],
-      [0.21, 0.925],
-      [0.14, 0.955],
+      [0.79, FELT_HEIGHT],
+      [0.81, 0.1],
+      [0.775, 0.175],
+      [0.685, 0.235],
+      [0.725, 0.295],
+      [0.645, 0.36],
+      [0.535, 0.42],
+      [0.435, 0.56],
+      [0.355, 0.72],
+      [0.32, 0.85],
+      [0.51, 0.89],
+      [0.53, 0.945],
+      [0.4, 0.99],
+      [0.275, 1.02],
     ],
     wood
   );
   g.add(body);
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.245, 36, 28), wood);
-  head.position.y = 1.155;
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.365, 36, 28), wood);
+  head.position.y = 1.175;
   g.add(head);
 
   return g;
@@ -216,62 +216,62 @@ function buildRook(
   felt: THREE.Material
 ): THREE.Group {
   const g = new THREE.Group();
-  const baseR = 0.48;
+  const baseR = 0.9;
   g.add(makeFeltPad(baseR, felt));
 
   const body = makeLathe(
     [
       [0.01, FELT_HEIGHT],
-      [0.48, FELT_HEIGHT],
-      [0.49, 0.095],
-      [0.465, 0.165],
-      [0.41, 0.22],
-      [0.435, 0.27],
-      [0.375, 0.335],
-      [0.32, 0.42],
-      [0.27, 0.68],
-      [0.25, 0.92],
-      [0.275, 1.07],
-      [0.375, 1.145],
-      [0.395, 1.2],
-      [0.375, 1.235],
-      [0.39, 1.38],
-      [0.255, 1.38],
-      [0.25, 1.22],
-      [0.01, 1.22],
+      [0.9, FELT_HEIGHT],
+      [0.93, 0.115],
+      [0.875, 0.195],
+      [0.775, 0.26],
+      [0.82, 0.32],
+      [0.72, 0.39],
+      [0.635, 0.48],
+      [0.55, 0.75],
+      [0.505, 1.0],
+      [0.54, 1.16],
+      [0.68, 1.245],
+      [0.705, 1.305],
+      [0.68, 1.35],
+      [0.7, 1.51],
+      [0.455, 1.51],
+      [0.45, 1.33],
+      [0.01, 1.33],
     ],
     wood
   );
   g.add(body);
 
   // Dark inner parapet well for authentic depth
-  const well = new THREE.Mesh(new THREE.CylinderGeometry(0.252, 0.248, 0.05, 32), recess);
-  well.position.y = 1.235;
+  const well = new THREE.Mesh(new THREE.CylinderGeometry(0.452, 0.445, 0.06, 32), recess);
+  well.position.y = 1.345;
   g.add(well);
 
   // 6 sculpted curved merlon crenellations around the turret rim
   const merlonCount = 6;
-  const innerR = 0.255;
-  const outerR = 0.395;
-  const spanAngle = (Math.PI * 2) / merlonCount * 0.6;
+  const innerR = 0.455;
+  const outerR = 0.705;
+  const spanAngle = ((Math.PI * 2) / merlonCount) * 0.62;
   for (let i = 0; i < merlonCount; i++) {
-    const startAngle = i * ((Math.PI * 2) / merlonCount) + 0.12;
+    const startAngle = i * ((Math.PI * 2) / merlonCount) + 0.11;
     const shape = new THREE.Shape();
     shape.absarc(0, 0, outerR, startAngle, startAngle + spanAngle, false);
     shape.absarc(0, 0, innerR, startAngle + spanAngle, startAngle, true);
     shape.closePath();
 
     const geo = new THREE.ExtrudeGeometry(shape, {
-      depth: 0.16,
+      depth: 0.18,
       bevelEnabled: true,
-      bevelThickness: 0.018,
-      bevelSize: 0.012,
+      bevelThickness: 0.022,
+      bevelSize: 0.018,
       bevelSegments: 2,
       curveSegments: 12,
     });
     geo.rotateX(-Math.PI / 2);
     const merlon = new THREE.Mesh(geo, wood);
-    merlon.position.y = 1.37;
+    merlon.position.y = 1.495;
     g.add(merlon);
   }
 
@@ -284,49 +284,49 @@ function buildBishop(
   felt: THREE.Material
 ): THREE.Group {
   const g = new THREE.Group();
-  const baseR = 0.5;
+  const baseR = 0.9;
   g.add(makeFeltPad(baseR, felt));
 
   const body = makeLathe(
     [
       [0.01, FELT_HEIGHT],
-      [0.5, FELT_HEIGHT],
-      [0.51, 0.1],
-      [0.485, 0.17],
-      [0.425, 0.23],
-      [0.455, 0.28],
-      [0.39, 0.35],
-      [0.305, 0.43],
-      [0.24, 0.66],
-      [0.19, 0.94],
-      [0.17, 1.07],
-      [0.315, 1.11],
-      [0.325, 1.155],
-      [0.255, 1.19],
-      [0.275, 1.235],
-      [0.195, 1.275],
-      [0.275, 1.38],
-      [0.305, 1.49],
-      [0.265, 1.61],
-      [0.17, 1.71],
-      [0.075, 1.765],
-      [0.01, 1.77],
+      [0.9, FELT_HEIGHT],
+      [0.93, 0.115],
+      [0.88, 0.195],
+      [0.775, 0.255],
+      [0.825, 0.315],
+      [0.715, 0.385],
+      [0.575, 0.47],
+      [0.47, 0.71],
+      [0.385, 0.975],
+      [0.34, 1.11],
+      [0.575, 1.155],
+      [0.595, 1.205],
+      [0.465, 1.24],
+      [0.505, 1.29],
+      [0.36, 1.33],
+      [0.485, 1.44],
+      [0.525, 1.545],
+      [0.45, 1.66],
+      [0.295, 1.755],
+      [0.13, 1.8],
+      [0.01, 1.805],
     ],
     wood
   );
   g.add(body);
 
   // Diagonal carved mitre cleft notch (dark recessed wedge across upper right face)
-  const slotGeo = new THREE.BoxGeometry(0.068, 0.29, 0.42);
+  const slotGeo = new THREE.BoxGeometry(0.112, 0.325, 0.51);
   const slot = new THREE.Mesh(slotGeo, recess);
-  slot.position.set(0.115, 1.56, 0.16);
+  slot.position.set(0.175, 1.6, 0.22);
   slot.rotation.z = -0.58;
-  slot.rotation.y = 0.35;
+  slot.rotation.y = 0.34;
   g.add(slot);
 
   // Crisp finial knob at the apex
-  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.095, 24, 18), wood);
-  finial.position.y = 1.83;
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 18), wood);
+  finial.position.y = 1.85;
   g.add(finial);
 
   return g;
@@ -338,112 +338,112 @@ function buildKnight(
   felt: THREE.Material
 ): THREE.Group {
   const g = new THREE.Group();
-  const baseR = 0.5;
+  const baseR = 0.93;
   g.add(makeFeltPad(baseR, felt));
 
   // Classic Staunton turned pedestal base
   const base = makeLathe(
     [
       [0.01, FELT_HEIGHT],
-      [0.5, FELT_HEIGHT],
-      [0.515, 0.1],
-      [0.485, 0.175],
-      [0.425, 0.235],
-      [0.455, 0.29],
-      [0.395, 0.355],
-      [0.335, 0.43],
-      [0.315, 0.495],
-      [0.01, 0.495],
+      [0.93, FELT_HEIGHT],
+      [0.96, 0.118],
+      [0.905, 0.205],
+      [0.8, 0.27],
+      [0.845, 0.33],
+      [0.74, 0.4],
+      [0.635, 0.48],
+      [0.6, 0.545],
+      [0.01, 0.545],
     ],
     wood
   );
   g.add(base);
 
-  // Sculpted Parthenon horse head & sweeping arched neck (facing slightly left-forward)
+  // Sculpted chunky Parthenon horse head & sweeping arched neck (facing slightly left-forward)
   const horse = new THREE.Group();
   const shape = new THREE.Shape();
-  shape.moveTo(-0.28, 0.46);
-  shape.bezierCurveTo(-0.3, 0.62, -0.22, 0.78, -0.1, 0.96);
+  shape.moveTo(-0.5, 0.51);
+  shape.bezierCurveTo(-0.53, 0.7, -0.4, 0.855, -0.205, 1.025);
   // Throat / underside of jaw
-  shape.bezierCurveTo(-0.04, 1.05, -0.05, 1.09, -0.12, 1.09);
-  shape.bezierCurveTo(-0.22, 1.09, -0.32, 1.02, -0.39, 1.03);
+  shape.bezierCurveTo(-0.085, 1.11, -0.095, 1.155, -0.205, 1.155);
+  shape.bezierCurveTo(-0.37, 1.155, -0.53, 1.06, -0.64, 1.08);
   // Chin / Lower lip / Muzzle
-  shape.bezierCurveTo(-0.46, 1.04, -0.5, 1.1, -0.49, 1.18);
-  shape.bezierCurveTo(-0.48, 1.24, -0.41, 1.29, -0.33, 1.33);
+  shape.bezierCurveTo(-0.745, 1.09, -0.81, 1.165, -0.79, 1.26);
+  shape.bezierCurveTo(-0.77, 1.335, -0.66, 1.4, -0.53, 1.445);
   // Nose bridge up toward forehead
-  shape.bezierCurveTo(-0.22, 1.4, -0.14, 1.5, -0.07, 1.59);
+  shape.bezierCurveTo(-0.36, 1.505, -0.225, 1.6, -0.12, 1.685);
   // Pointed ear tip
-  shape.lineTo(0.01, 1.74);
-  shape.bezierCurveTo(0.06, 1.74, 0.09, 1.66, 0.1, 1.58);
+  shape.lineTo(0.01, 1.84);
+  shape.bezierCurveTo(0.095, 1.84, 0.14, 1.76, 0.16, 1.67);
   // Sweeping arched crest / mane
-  shape.bezierCurveTo(0.24, 1.54, 0.36, 1.39, 0.39, 1.15);
-  shape.bezierCurveTo(0.41, 0.96, 0.36, 0.74, 0.31, 0.46);
+  shape.bezierCurveTo(0.39, 1.625, 0.595, 1.47, 0.64, 1.225);
+  shape.bezierCurveTo(0.67, 1.025, 0.595, 0.795, 0.52, 0.51);
   shape.closePath();
 
   const extrudeGeo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.3,
+    depth: 0.5,
     bevelEnabled: true,
-    bevelThickness: 0.1,
-    bevelSize: 0.07,
+    bevelThickness: 0.15,
+    bevelSize: 0.092,
     bevelSegments: 5,
     curveSegments: 22,
   });
-  extrudeGeo.translate(0, 0, -0.15);
+  extrudeGeo.translate(0, 0, -0.25);
   extrudeGeo.computeVertexNormals();
   horse.add(new THREE.Mesh(extrudeGeo, wood));
 
   // Secondary sculpted cheek/ear ridge for real 3D fullness
   const earShape = new THREE.Shape();
-  earShape.moveTo(-0.02, 1.52);
-  earShape.lineTo(0.06, 1.7);
-  earShape.lineTo(0.12, 1.54);
+  earShape.moveTo(-0.032, 1.615);
+  earShape.lineTo(0.095, 1.815);
+  earShape.lineTo(0.195, 1.635);
   earShape.closePath();
   const earGeo = new THREE.ExtrudeGeometry(earShape, {
-    depth: 0.1,
+    depth: 0.15,
     bevelEnabled: true,
-    bevelThickness: 0.03,
-    bevelSize: 0.02,
+    bevelThickness: 0.042,
+    bevelSize: 0.028,
     bevelSegments: 2,
   });
   const earBack = new THREE.Mesh(earGeo, wood);
-  earBack.position.set(0.03, -0.01, -0.2);
+  earBack.position.set(0.045, -0.01, -0.32);
   horse.add(earBack);
 
   // Raised mane comb ridge along the back of the neck
   const maneCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0.12, 1.56, 0),
-    new THREE.Vector3(0.29, 1.44, 0),
-    new THREE.Vector3(0.4, 1.18, 0),
-    new THREE.Vector3(0.41, 0.88, 0),
-    new THREE.Vector3(0.34, 0.56, 0),
+    new THREE.Vector3(0.195, 1.645, 0),
+    new THREE.Vector3(0.465, 1.535, 0),
+    new THREE.Vector3(0.65, 1.26, 0),
+    new THREE.Vector3(0.66, 0.945, 0),
+    new THREE.Vector3(0.555, 0.605, 0),
   ]);
-  const maneGeo = new THREE.TubeGeometry(maneCurve, 24, 0.055, 10, false);
+  const maneGeo = new THREE.TubeGeometry(maneCurve, 24, 0.088, 10, false);
   horse.add(new THREE.Mesh(maneGeo, wood));
 
   // Subtle carved eye & nostril beads on both sides
-  const eyeGeo = new THREE.SphereGeometry(0.032, 12, 10);
+  const eyeGeo = new THREE.SphereGeometry(0.05, 12, 10);
   const eyeFront = new THREE.Mesh(eyeGeo, recess);
-  eyeFront.position.set(-0.14, 1.39, 0.21);
+  eyeFront.position.set(-0.235, 1.47, 0.395);
   horse.add(eyeFront);
 
   const eyeBack = new THREE.Mesh(eyeGeo, recess);
-  eyeBack.position.set(-0.14, 1.39, -0.21);
+  eyeBack.position.set(-0.235, 1.47, -0.395);
   horse.add(eyeBack);
 
-  const nostrilGeo = new THREE.SphereGeometry(0.024, 10, 8);
+  const nostrilGeo = new THREE.SphereGeometry(0.038, 10, 8);
   const nostrilFront = new THREE.Mesh(nostrilGeo, recess);
-  nostrilFront.position.set(-0.4, 1.2, 0.18);
+  nostrilFront.position.set(-0.65, 1.28, 0.35);
   horse.add(nostrilFront);
 
   // Subtle jaw crease line
-  const jawGeo = new THREE.BoxGeometry(0.18, 0.022, 0.04);
+  const jawGeo = new THREE.BoxGeometry(0.28, 0.032, 0.06);
   const jaw = new THREE.Mesh(jawGeo, recess);
-  jaw.position.set(-0.37, 1.12, 0.215);
-  jaw.rotation.z = 0.2;
+  jaw.position.set(-0.605, 1.185, 0.382);
+  jaw.rotation.z = 0.19;
   horse.add(jaw);
 
   // Slight dramatic 3/4 turn facing left-forward
-  horse.rotation.y = 0.26;
+  horse.rotation.y = 0.25;
   g.add(horse);
 
   return g;
@@ -455,34 +455,34 @@ function buildQueen(
   felt: THREE.Material
 ): THREE.Group {
   const g = new THREE.Group();
-  const baseR = 0.54;
+  const baseR = 1.0;
   g.add(makeFeltPad(baseR, felt));
 
   const body = makeLathe(
     [
       [0.01, FELT_HEIGHT],
-      [0.54, FELT_HEIGHT],
-      [0.555, 0.105],
-      [0.525, 0.18],
-      [0.46, 0.245],
-      [0.495, 0.3],
-      [0.425, 0.375],
-      [0.335, 0.465],
-      [0.265, 0.78],
-      [0.215, 1.12],
-      [0.195, 1.26],
-      [0.345, 1.3],
-      [0.36, 1.35],
-      [0.275, 1.39],
-      [0.305, 1.435],
-      [0.225, 1.48],
-      [0.32, 1.66],
-      [0.385, 1.82],
-      [0.345, 1.86],
-      [0.265, 1.86],
-      [0.21, 1.94],
-      [0.11, 1.99],
-      [0.01, 2.0],
+      [1.0, FELT_HEIGHT],
+      [1.03, 0.12],
+      [0.975, 0.205],
+      [0.86, 0.27],
+      [0.915, 0.33],
+      [0.79, 0.4],
+      [0.635, 0.495],
+      [0.525, 0.79],
+      [0.44, 1.095],
+      [0.4, 1.225],
+      [0.64, 1.265],
+      [0.665, 1.315],
+      [0.52, 1.355],
+      [0.57, 1.4],
+      [0.43, 1.445],
+      [0.58, 1.625],
+      [0.685, 1.775],
+      [0.62, 1.82],
+      [0.48, 1.82],
+      [0.385, 1.9],
+      [0.21, 1.95],
+      [0.01, 1.96],
     ],
     wood
   );
@@ -490,29 +490,29 @@ function buildQueen(
 
   // Subtle recessed ring under coronet rim
   const rimShadow = new THREE.Mesh(
-    new THREE.TorusGeometry(0.32, 0.018, 12, 36),
+    new THREE.TorusGeometry(0.57, 0.028, 12, 36),
     recess
   );
   rimShadow.rotation.x = Math.PI / 2;
-  rimShadow.position.y = 1.825;
+  rimShadow.position.y = 1.78;
   g.add(rimShadow);
 
   // 8 classic scalloped coronet points with pearl tips
   const points = 8;
-  const pearlGeo = new THREE.SphereGeometry(0.058, 16, 12);
+  const pearlGeo = new THREE.SphereGeometry(0.095, 16, 12);
   for (let i = 0; i < points; i++) {
     const a = (i / points) * Math.PI * 2 + 0.18;
-    const x = Math.cos(a) * 0.36;
-    const z = Math.sin(a) * 0.36;
+    const x = Math.cos(a) * 0.63;
+    const z = Math.sin(a) * 0.63;
 
     const tip = new THREE.Mesh(pearlGeo, wood);
-    tip.position.set(x, 1.915, z);
+    tip.position.set(x, 1.88, z);
     g.add(tip);
   }
 
   // Top regal pearl finial
-  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 18), wood);
-  finial.position.y = 2.08;
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.165, 24, 18), wood);
+  finial.position.y = 2.025;
   g.add(finial);
 
   return g;
@@ -524,33 +524,33 @@ function buildKing(
   felt: THREE.Material
 ): THREE.Group {
   const g = new THREE.Group();
-  const baseR = 0.56;
+  const baseR = 1.09;
   g.add(makeFeltPad(baseR, felt));
 
   const body = makeLathe(
     [
       [0.01, FELT_HEIGHT],
-      [0.56, FELT_HEIGHT],
-      [0.58, 0.11],
-      [0.545, 0.19],
-      [0.475, 0.255],
-      [0.515, 0.315],
-      [0.44, 0.39],
-      [0.345, 0.49],
-      [0.275, 0.85],
-      [0.225, 1.24],
-      [0.205, 1.38],
-      [0.365, 1.425],
-      [0.38, 1.48],
-      [0.29, 1.52],
-      [0.325, 1.565],
-      [0.245, 1.615],
-      [0.33, 1.79],
-      [0.38, 1.95],
-      [0.34, 2.045],
-      [0.24, 2.09],
-      [0.12, 2.11],
-      [0.01, 2.115],
+      [1.09, FELT_HEIGHT],
+      [1.12, 0.125],
+      [1.055, 0.21],
+      [0.93, 0.275],
+      [0.995, 0.335],
+      [0.855, 0.41],
+      [0.685, 0.505],
+      [0.57, 0.835],
+      [0.48, 1.175],
+      [0.445, 1.3],
+      [0.705, 1.345],
+      [0.73, 1.4],
+      [0.575, 1.44],
+      [0.63, 1.485],
+      [0.49, 1.535],
+      [0.625, 1.7],
+      [0.705, 1.84],
+      [0.63, 1.93],
+      [0.46, 1.97],
+      [0.24, 1.99],
+      [0.01, 1.995],
     ],
     wood
   );
@@ -558,21 +558,21 @@ function buildKing(
 
   // Subtle decorative collar ring beneath domed crown
   const crownBand = new THREE.Mesh(
-    new THREE.TorusGeometry(0.355, 0.016, 10, 36),
+    new THREE.TorusGeometry(0.655, 0.028, 10, 36),
     recess
   );
   crownBand.rotation.x = Math.PI / 2;
-  crownBand.position.y = 1.92;
+  crownBand.position.y = 1.815;
   g.add(crownBand);
 
   // Iconic chamfered Staunton Cross Finial
   const crossShape = new THREE.Shape();
-  const w = 0.058;
-  const arm = 0.145;
+  const w = 0.105;
+  const arm = 0.26;
   const y0 = 0;
-  const y1 = 0.14;
-  const y2 = 0.245;
-  const y3 = 0.365;
+  const y1 = 0.135;
+  const y2 = 0.24;
+  const y3 = 0.35;
   crossShape.moveTo(-w, y0);
   crossShape.lineTo(w, y0);
   crossShape.lineTo(w, y1);
@@ -588,23 +588,23 @@ function buildKing(
   crossShape.closePath();
 
   const crossGeo = new THREE.ExtrudeGeometry(crossShape, {
-    depth: 0.095,
+    depth: 0.15,
     bevelEnabled: true,
-    bevelThickness: 0.02,
-    bevelSize: 0.016,
+    bevelThickness: 0.028,
+    bevelSize: 0.022,
     bevelSegments: 2,
   });
-  crossGeo.translate(0, 0, -0.0475);
+  crossGeo.translate(0, 0, -0.075);
   const cross = new THREE.Mesh(crossGeo, wood);
-  cross.position.y = 2.09;
+  cross.position.y = 1.97;
   g.add(cross);
 
   // Subtle cross collar plinth
   const plinth = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.095, 0.12, 0.055, 24),
+    new THREE.CylinderGeometry(0.175, 0.215, 0.068, 24),
     wood
   );
-  plinth.position.y = 2.095;
+  plinth.position.y = 1.98;
   g.add(plinth);
 
   return g;
@@ -717,10 +717,10 @@ export function getStauntonSprites(): Promise<StauntonSpriteMap | null> {
       backRim.position.set(-2.4, 2.8, -3.2);
       scene.add(backRim);
 
-      // Shared 19-degree elevated front camera so every piece preserves exact FIDE height hierarchy
+      // Gentler ~15-deg elevation framed to FIDE / Chess.com 3D benchmark (King base ~77% of square)
       const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 40);
-      camera.position.set(0.32, 2.48, 7.65);
-      camera.lookAt(0, 1.13, 0);
+      camera.position.set(0.18, 2.02, 7.36);
+      camera.lookAt(0, 1.03, 0);
 
       const maxAniso = renderer.capabilities.getMaxAnisotropy();
       const lightMats = createStauntonMaterialSet("light", maxAniso);

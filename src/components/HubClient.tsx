@@ -244,7 +244,7 @@ function ChessPreviewGraphic() {
                   type={piece.type}
                   player={piece.player}
                   onDarkSquare={darkSq}
-                  className="w-[96%] h-[96%]"
+                  className="w-full h-full"
                 />
               )}
             </div>

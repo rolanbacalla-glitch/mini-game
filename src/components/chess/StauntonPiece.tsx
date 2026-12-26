@@ -21,7 +21,7 @@ export function StauntonPiece({
   type,
   player,
   onDarkSquare,
-  className = "w-[96%] h-[96%]",
+  className = "w-full h-full",
 }: StauntonPieceProps) {
   const [sprites, setSprites] = useState<StauntonSpriteMap | null>(
     () => memorySprites
