@@ -10,6 +10,7 @@ export type StauntonSpriteMap = Record<StauntonSpriteKey, string>;
 const SPRITE_SIZE = 320;
 const FELT_HEIGHT = 0.042;
 const FELT_COLOR = 0x1d5f3a;
+const PIECE_WIDTH_SCALE = 0.91;
 
 // Shared deterministic PRNG for organic wood grain textures
 function mulberry32(seed: number): () => number {
@@ -159,7 +160,8 @@ export function createStauntonMaterialSet(
 }
 
 function makeFeltPad(radius: number, feltMat: THREE.Material): THREE.Mesh {
-  const geo = new THREE.CylinderGeometry(radius * 0.97, radius * 0.99, FELT_HEIGHT, 40);
+  const scaledR = radius * PIECE_WIDTH_SCALE;
+  const geo = new THREE.CylinderGeometry(scaledR * 0.97, scaledR * 0.99, FELT_HEIGHT, 40);
   const mesh = new THREE.Mesh(geo, feltMat);
   mesh.position.y = FELT_HEIGHT * 0.5;
   return mesh;
@@ -170,7 +172,9 @@ function makeLathe(
   mat: THREE.Material,
   segments = 48
 ): THREE.Mesh {
-  const pts = rawPoints.map(([r, y]) => new THREE.Vector2(Math.max(0.002, r), y));
+  const pts = rawPoints.map(
+    ([r, y]) => new THREE.Vector2(Math.max(0.002, r * PIECE_WIDTH_SCALE), y)
+  );
   const geo = new THREE.LatheGeometry(pts, segments);
   geo.computeVertexNormals();
   return new THREE.Mesh(geo, mat);
@@ -203,7 +207,7 @@ function buildPawn(wood: THREE.Material, felt: THREE.Material): THREE.Group {
   );
   g.add(body);
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.335, 36, 28), wood);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.335 * 0.93, 36, 28), wood);
   head.position.y = 1.17;
   g.add(head);
 
@@ -245,14 +249,17 @@ function buildRook(
   g.add(body);
 
   // Dark inner parapet well for authentic depth
-  const well = new THREE.Mesh(new THREE.CylinderGeometry(0.41, 0.402, 0.06, 32), recess);
+  const well = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.41 * PIECE_WIDTH_SCALE, 0.402 * PIECE_WIDTH_SCALE, 0.06, 32),
+    recess
+  );
   well.position.y = 1.345;
   g.add(well);
 
   // 6 sculpted curved merlon crenellations around the turret rim
   const merlonCount = 6;
-  const innerR = 0.41;
-  const outerR = 0.64;
+  const innerR = 0.41 * PIECE_WIDTH_SCALE;
+  const outerR = 0.64 * PIECE_WIDTH_SCALE;
   const spanAngle = ((Math.PI * 2) / merlonCount) * 0.62;
   for (let i = 0; i < merlonCount; i++) {
     const startAngle = i * ((Math.PI * 2) / merlonCount) + 0.11;
@@ -317,15 +324,19 @@ function buildBishop(
   g.add(body);
 
   // Diagonal carved mitre cleft notch (dark recessed wedge across upper right face)
-  const slotGeo = new THREE.BoxGeometry(0.102, 0.325, 0.46);
+  const slotGeo = new THREE.BoxGeometry(
+    0.102 * PIECE_WIDTH_SCALE,
+    0.325,
+    0.46 * PIECE_WIDTH_SCALE
+  );
   const slot = new THREE.Mesh(slotGeo, recess);
-  slot.position.set(0.16, 1.6, 0.2);
+  slot.position.set(0.16 * PIECE_WIDTH_SCALE, 1.6, 0.2 * PIECE_WIDTH_SCALE);
   slot.rotation.z = -0.58;
   slot.rotation.y = 0.34;
   g.add(slot);
 
   // Crisp finial knob at the apex
-  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.128, 24, 18), wood);
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.128 * 0.93, 24, 18), wood);
   finial.position.y = 1.85;
   g.add(finial);
 
@@ -442,8 +453,9 @@ function buildKnight(
   jaw.rotation.z = 0.19;
   horse.add(jaw);
 
-  // Slight dramatic 3/4 turn facing left-forward
+  // Slight dramatic 3/4 turn facing left-forward, scaled radially to match pedestal
   horse.rotation.y = 0.25;
+  horse.scale.set(PIECE_WIDTH_SCALE, 1, PIECE_WIDTH_SCALE);
   g.add(horse);
 
   return g;
@@ -490,7 +502,7 @@ function buildQueen(
 
   // Subtle recessed ring under coronet rim
   const rimShadow = new THREE.Mesh(
-    new THREE.TorusGeometry(0.52, 0.025, 12, 36),
+    new THREE.TorusGeometry(0.52 * PIECE_WIDTH_SCALE, 0.024, 12, 36),
     recess
   );
   rimShadow.rotation.x = Math.PI / 2;
@@ -499,11 +511,11 @@ function buildQueen(
 
   // 8 classic scalloped coronet points with pearl tips
   const points = 8;
-  const pearlGeo = new THREE.SphereGeometry(0.086, 16, 12);
+  const pearlGeo = new THREE.SphereGeometry(0.086 * 0.93, 16, 12);
   for (let i = 0; i < points; i++) {
     const a = (i / points) * Math.PI * 2 + 0.18;
-    const x = Math.cos(a) * 0.575;
-    const z = Math.sin(a) * 0.575;
+    const x = Math.cos(a) * 0.575 * PIECE_WIDTH_SCALE;
+    const z = Math.sin(a) * 0.575 * PIECE_WIDTH_SCALE;
 
     const tip = new THREE.Mesh(pearlGeo, wood);
     tip.position.set(x, 1.88, z);
@@ -511,7 +523,7 @@ function buildQueen(
   }
 
   // Top regal pearl finial
-  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.15, 24, 18), wood);
+  const finial = new THREE.Mesh(new THREE.SphereGeometry(0.15 * 0.93, 24, 18), wood);
   finial.position.y = 2.025;
   g.add(finial);
 
@@ -558,7 +570,7 @@ function buildKing(
 
   // Subtle decorative collar ring beneath domed crown
   const crownBand = new THREE.Mesh(
-    new THREE.TorusGeometry(0.59, 0.025, 10, 36),
+    new THREE.TorusGeometry(0.59 * PIECE_WIDTH_SCALE, 0.024, 10, 36),
     recess
   );
   crownBand.rotation.x = Math.PI / 2;
@@ -567,8 +579,8 @@ function buildKing(
 
   // Iconic chamfered Staunton Cross Finial
   const crossShape = new THREE.Shape();
-  const w = 0.095;
-  const arm = 0.235;
+  const w = 0.095 * PIECE_WIDTH_SCALE;
+  const arm = 0.235 * PIECE_WIDTH_SCALE;
   const y0 = 0;
   const y1 = 0.135;
   const y2 = 0.24;
@@ -588,20 +600,25 @@ function buildKing(
   crossShape.closePath();
 
   const crossGeo = new THREE.ExtrudeGeometry(crossShape, {
-    depth: 0.135,
+    depth: 0.135 * PIECE_WIDTH_SCALE,
     bevelEnabled: true,
-    bevelThickness: 0.025,
-    bevelSize: 0.02,
+    bevelThickness: 0.025 * PIECE_WIDTH_SCALE,
+    bevelSize: 0.02 * PIECE_WIDTH_SCALE,
     bevelSegments: 2,
   });
-  crossGeo.translate(0, 0, -0.0675);
+  crossGeo.translate(0, 0, -0.0675 * PIECE_WIDTH_SCALE);
   const cross = new THREE.Mesh(crossGeo, wood);
   cross.position.y = 1.97;
   g.add(cross);
 
   // Subtle cross collar plinth
   const plinth = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.16, 0.195, 0.068, 24),
+    new THREE.CylinderGeometry(
+      0.16 * PIECE_WIDTH_SCALE,
+      0.195 * PIECE_WIDTH_SCALE,
+      0.068,
+      24
+    ),
     wood
   );
   plinth.position.y = 1.98;
@@ -717,7 +734,7 @@ export function getStauntonSprites(): Promise<StauntonSpriteMap | null> {
       backRim.position.set(-2.4, 2.8, -3.2);
       scene.add(backRim);
 
-      // Gentler ~15-deg elevation framed to balanced tournament scale (King ~69% / Pawn ~50% of square)
+      // Gentler ~15-deg elevation framed to slimmed tournament scale (King ~63% / Pawn ~45.5% of square)
       const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 40);
       camera.position.set(0.18, 2.02, 7.36);
       camera.lookAt(0, 1.03, 0);
